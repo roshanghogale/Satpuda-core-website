@@ -123,11 +123,17 @@
         }
     }
 
+    /* Each file published in the GitHub release, with the link and size
+       element it fills on the downloads page. */
+    var RELEASE_FILES = [
+        { name: 'SatpudaCoreInstaller.exe', link: 'download-installer', size: 'installer-size', fallback: 'Small download' },
+        { name: 'SatpudaCore-Android.apk', link: 'download-android', size: 'android-size', fallback: '~40 MB' },
+        { name: 'SatpudaLoader.apk', link: 'download-loader', size: 'loader-size', fallback: '~14 MB' }
+    ];
+
     function initDownloads() {
         var versionEl = document.getElementById('release-version');
         if (!versionEl) return;
-
-        var installer = document.getElementById('download-installer');
 
         fetch(RELEASE_API)
             .then(function (res) {
@@ -140,17 +146,20 @@
 
                 if (data.assets) {
                     data.assets.forEach(function (asset) {
-                        var url = RELEASE_BASE + version + '/' + asset.name;
-                        if (asset.name === 'SatpudaCoreInstaller.exe') {
-                            if (installer) installer.href = url;
-                            setText('installer-size', formatSize(asset.size));
-                        }
+                        RELEASE_FILES.forEach(function (file) {
+                            if (asset.name !== file.name) return;
+                            var link = document.getElementById(file.link);
+                            if (link) link.href = RELEASE_BASE + version + '/' + asset.name;
+                            setText(file.size, formatSize(asset.size));
+                        });
                     });
                 }
             })
             .catch(function () {
                 setText('release-version', FALLBACK_VERSION);
-                setText('installer-size', 'Small download');
+                RELEASE_FILES.forEach(function (file) {
+                    setText(file.size, file.fallback);
+                });
             });
     }
 

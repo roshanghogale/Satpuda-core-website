@@ -2068,3 +2068,15 @@ section {
     color: var(--muted);
     font-size: 0.9rem;
 }
+
+.btn-download.btn-download-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    box-shadow: none;
+}
+
+.btn-download.btn-download-soft:hover {
+    color: var(--text);
+    border-color: var(--badge-border);
+}

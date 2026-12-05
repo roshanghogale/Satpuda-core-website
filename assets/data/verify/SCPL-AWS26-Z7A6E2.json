@@ -1,0 +1,29 @@
+{
+  "id": "SCPL-AWS26-Z7A6E2",
+  "status": "active",
+  "document": "Internship Offer Letter",
+  "reference": "SCPL/HR/OL/2026/1205",
+  "name": "Vaibhav Sudhakar Ingle",
+  "role": "AWS Cloud Engineer (Intern)",
+  "domain": "Cloud Computing (AWS)",
+  "institution": "Sadhana Shikshan Mandal's Saraswati College, Shegaon",
+  "university": "Sant Gadge Baba Amravati University (SGBAU), Amravati",
+  "issued": "2026-12-05",
+  "start": "",
+  "end": "",
+  "duration": "",
+  "mode": "",
+  "focus": [
+    "Amazon EC2",
+    "Amazon S3",
+    "IAM & Security",
+    "VPC Networking",
+    "AWS Lambda",
+    "Amazon RDS",
+    "CloudWatch",
+    "CloudFormation / Terraform",
+    "CI/CD Pipelines",
+    "Cost Optimisation"
+  ],
+  "note": ""
+}

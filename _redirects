@@ -4,3 +4,6 @@
 
 /downloads /download 301
 /home / 301
+
+# Credential verification: /verify/<ID> is served by verify.html, which reads the ID from the path.
+/verify/* /verify.html 200

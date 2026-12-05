@@ -44,7 +44,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "assets", "data", "verify")
 QR_DIR = os.path.join(ROOT, "tools", "qr")
-LOGO = os.path.join(ROOT, "assets", "logo_icon_square.png")
+LOGO = os.path.join(ROOT, "assets", "logo_icon.png")
 BASE_URL = "https://satpudacore.in/verify/"
 
 # No 0/O/1/I/L - they are misread when someone types the ID by hand.
@@ -102,11 +102,14 @@ def make_qr(cid, out_path=None, box_size=14, with_logo=True, style="plain"):
 
     if with_logo and os.path.exists(LOGO):
         logo = Image.open(LOGO).convert("RGBA")
-        side = int(img.size[0] * 0.22)
-        logo = logo.resize((side, side), Image.LANCZOS)
-        pad = int(side * 0.12)
+        side = int(img.size[0] * 0.19)
+        ratio = min(side / float(logo.size[0]), side / float(logo.size[1]))
+        logo = logo.resize((max(1, int(logo.size[0] * ratio)),
+                            max(1, int(logo.size[1] * ratio))), Image.LANCZOS)
+        pad = int(side * 0.16)
         plate = Image.new("RGBA", (side + pad * 2, side + pad * 2), (255, 255, 255, 255))
-        plate.paste(logo, (pad, pad), logo)
+        plate.paste(logo, ((plate.size[0] - logo.size[0]) // 2,
+                           (plate.size[1] - logo.size[1]) // 2), logo)
         pos = ((img.size[0] - plate.size[0]) // 2, (img.size[1] - plate.size[1]) // 2)
         img.paste(plate, pos, plate)
 

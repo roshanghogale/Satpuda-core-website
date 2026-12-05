@@ -157,7 +157,7 @@
         input.value = id;
         showLoading(id);
         if (pushUrl && window.history && window.history.replaceState) {
-            try { window.history.replaceState(null, '', '/verify/' + id); } catch (e) { /* ignore */ }
+            try { window.history.replaceState(null, '', '/verify?id=' + id); } catch (e) { /* ignore */ }
         }
         fetch(DATA_BASE + encodeURIComponent(id) + '.json', { cache: 'no-store' })
             .then(function (res) {

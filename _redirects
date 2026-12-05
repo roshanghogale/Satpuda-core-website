@@ -5,5 +5,7 @@
 /downloads /download 301
 /home / 301
 
-# Credential verification: /verify/<ID> is served by verify.html, which reads the ID from the path.
-/verify/* /verify.html 200
+# Credential verification. A 200 rewrite to /verify.html does not work here:
+# Cloudflare's clean-URL handling then redirects /verify.html -> /verify and the ID
+# is lost. Carry the ID across in the query string instead.
+/verify/* /verify?id=:splat 301

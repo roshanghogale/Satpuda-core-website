@@ -55,3 +55,25 @@ we really did issue look like a fake.
 Only what someone needs to confirm the document: name, role, institution,
 university, dates, status. **Never** roll numbers, enrolment numbers, phone
 numbers, addresses, e-mail addresses or marks — these files are public.
+
+# Internship documents
+
+`tools/letters/` holds the HTML templates for the two documents a college asks
+for alongside the offer letter:
+
+- `profile.html` — Satpuda Core company profile (nothing student-specific in it,
+  so the same PDF goes to every college)
+- `jd.html` — internship job description, AWS Cloud Engineer (Intern)
+
+Render both to A4 PDF with headless Edge or Chrome:
+
+```
+python tools/letters/render_docs.py --candidate "Student Name" --ref-jd "SCPL/HR/JD/2026/1210"
+```
+
+The PDFs land in your Downloads folder. `--profile-only` / `--jd-only` render
+one of them; `--out` chooses a different folder.
+
+Edit the HTML directly to change the wording — `common.css` styles both, and the
+`{{DATE}}`, `{{REF_CP}}`, `{{REF_JD}}` and `{{CANDIDATE}}` tokens are filled by
+the script. For a different role, copy `jd.html` and rewrite sections 1 to 6.

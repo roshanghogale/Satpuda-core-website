@@ -2081,7 +2081,127 @@ section {
     border-color: var(--badge-border);
 }
 
-/* DOCUMENT VERIFICATION */
+/* DOCUMENT VERIFICATION - standalone page, no site nav or marketing footer */
+.verify-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+.verify-top {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 16px 0;
+}
+
+.verify-top-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.verify-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--text);
+    font-weight: 800;
+    font-size: 1.1rem;
+    line-height: 1.15;
+}
+
+.verify-brand .logo {
+    height: 38px;
+    width: auto;
+}
+
+.verify-brand span {
+    display: flex;
+    flex-direction: column;
+}
+
+.verify-brand small {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.verify-top-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    color: var(--badge-text);
+    border-radius: 999px;
+    padding: 7px 15px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.verify-main {
+    flex: 1 0 auto;
+    padding: 54px 0 64px;
+}
+
+.verify-intro {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.verify-intro h1 {
+    font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.verify-intro p {
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.verify-bottom {
+    flex: 0 0 auto;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 26px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+.verify-bottom p { margin: 0 0 5px; }
+.verify-bottom a { color: var(--muted); }
+.verify-bottom a:hover { color: var(--text); }
+.verify-bottom .sep { opacity: 0.5; margin: 0 6px; }
+
+.verify-bottom-name {
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.98rem;
+}
+
+.verify-bottom-fine {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+@media (max-width: 575.98px) {
+    .verify-main { padding: 36px 0 44px; }
+    .verify-top-tag { font-size: 0.68rem; padding: 6px 12px; }
+    .verify-brand { font-size: 1rem; }
+    .verify-brand .logo { height: 32px; }
+}
+
 .verify-search {
     background: var(--surface);
     border: 1px solid var(--border);

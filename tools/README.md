@@ -95,3 +95,22 @@ Two things matter for the result to print:
   anyway; print drivers reject it. The script now copies the source header.
 - **Rewrite the merged file with qpdf** (`pikepdf.open(...).save(..., linearize=True)`).
   It normalises everything the merge left behind, and comes out smaller.
+
+## When a letter will not print
+
+Letters built from HTML by headless Chrome come out full of soft masks,
+semi-transparent fills and shading patterns. The December 2026 offer letter has
+three luminosity soft masks, seven different alpha levels and twenty-six
+patterns on one page. Screen viewers render all of it; printer drivers and
+print-shop RIPs often refuse the job or print a blank sheet, because PostScript
+has no native transparency and the driver has to flatten it first.
+
+Flatten it yourself instead:
+
+```
+python tools/letters/flatten_pdf.py "letter.pdf"
+```
+
+That writes `letter (print-safe).pdf` — one lossless 300 dpi image per page, no
+fonts, no transparency, no patterns, same A4 size. The QR code still scans. The
+text is no longer selectable, so send the normal PDF by e-mail and print this one.

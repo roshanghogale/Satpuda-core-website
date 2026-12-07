@@ -77,3 +77,21 @@ one of them; `--out` chooses a different folder.
 Edit the HTML directly to change the wording — `common.css` styles both, and the
 `{{DATE}}`, `{{REF_CP}}`, `{{REF_JD}}` and `{{CANDIDATE}}` tokens are filled by
 the script. For a different role, copy `jd.html` and rewrite sections 1 to 6.
+
+## Putting a verification QR on a letter that is already a PDF
+
+`tools/letters/swap_qr.py` paints out the QR square on a rendered offer letter
+and drops a new one in its place, leaving the rest of the page untouched:
+
+```
+python tools/letters/swap_qr.py "letter.pdf" "tools/qr/SCPL-AWS26-Z7A6E2-gradient.png" "letter-new.pdf"
+```
+
+Two things matter for the result to print:
+
+- **Keep the source PDF's version.** pypdf writes `%PDF-1.3` by default. These
+  letters use an ICCBased colour space and a soft mask, which are PDF 1.4
+  features — a file that claims 1.3 while using them is invalid. Viewers show it
+  anyway; print drivers reject it. The script now copies the source header.
+- **Rewrite the merged file with qpdf** (`pikepdf.open(...).save(..., linearize=True)`).
+  It normalises everything the merge left behind, and comes out smaller.

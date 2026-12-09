@@ -105,19 +105,27 @@ def main():
     # The scanned signature and stamp live in tools/letters/signature/, which is
     # git-ignored. They are only applied when --sign is passed, so a document is
     # never signed by accident.
+    # The scanned signature and stamp live in tools/letters/signature/, which is
+    # git-ignored. They are only applied when --sign is passed, so a document is
+    # never signed by accident. Each token carries its own wrapper so the stamp
+    # can sit outside the flow while the signature takes a slot under the label.
     sign_html = seal_html = ""
     if a.sign:
         sigdir = os.path.join(HERE, "signature")
         sp = os.path.join(sigdir, "signature.png")
         tp = os.path.join(sigdir, "stamp.png")
         if os.path.exists(tp):
-            seal_html = '<img src="%s">' % os.path.abspath(tp).replace("\\", "/")
+            seal_html = ('<div class="stampslot"><img src="%s"></div>'
+                         % os.path.abspath(tp).replace("\\", "/"))
         if os.path.exists(sp):
-            sign_html = '<img class="sg" src="%s">' % os.path.abspath(sp).replace("\\", "/")
+            sign_html = ('<div class="signslot"><img src="%s"></div>'
+                         % os.path.abspath(sp).replace("\\", "/"))
         if not sign_html and not seal_html:
             print("  --sign given but tools/letters/signature/ holds neither file")
     if not seal_html:
-        seal_html = '<div class="seal">COMPANY<br>SEAL</div>'
+        seal_html = '<div class="sealslot"><div class="seal">COMPANY<br>SEAL</div></div>'
+    if not sign_html:
+        sign_html = '<div class="signslot"></div>'
 
     chip_cls = d.get("chip_class", "chip")
     # the chips cycle through four colours, as on the first letter

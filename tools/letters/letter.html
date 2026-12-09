@@ -97,17 +97,14 @@ p b { color: #141c3a; }
 /* The stamp prints at the size it really is - 36mm across, measured off the 300dpi
    scan. The slot is shorter than that on purpose: the image is absolute, so it
    reaches up into the white space instead of pushing the whole block down. */
-.stampslot { position: relative; height: 15mm; }
-.stampslot img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-                 width: 36mm; }
-.stampslot .seal { position: absolute; bottom: 1mm; left: 50%; transform: translateX(-50%); margin: 0; }
-.seal { width: 15mm; height: 15mm; border: 1px dashed #c9bdf0; border-radius: 50%;
-        margin: 0.8mm 11mm 0.8mm auto; display: flex; align-items: center; justify-content: center;
-        font-size: 5.6pt; font-weight: 800; letter-spacing: 1.1px; color: #b9aee4; text-align: center; }
-.sealgap { height: 16.6mm; }
-.sealimg { display: block; width: 19mm; margin: -1mm 8mm -1.5mm auto; }
-.signslot { height: 18mm; display: flex; align-items: flex-end; justify-content: center; }
-.signslot img { width: 32mm; margin-bottom: 0.8mm; }
+/* Both the stamp and the dashed placeholder are taken out of the flow entirely:
+   a real stamp is pressed down on top of whatever is already printed, so it must
+   not push the content above it up the page. */
+.sealslot, .stampslot { position: relative; height: 0; }
+.stampslot img { position: absolute; bottom: 3mm; left: 50%; transform: translateX(-50%); width: 36mm; }
+.sealslot .seal { position: absolute; bottom: 3mm; left: 50%; transform: translateX(-50%); margin: 0; }
+.signslot { height: 15mm; display: flex; align-items: flex-start; justify-content: center; padding-top: 1.5mm; }
+.signslot img { width: 30mm; }
 .sigs { display: flex; gap: 5mm; align-items: stretch; }
 .sigs > div { flex: 1; text-align: center; display: flex; flex-direction: column; justify-content: flex-end; }
 .sigs > div.co { flex: 0 0 60mm; }
@@ -198,16 +195,15 @@ p b { color: #141c3a; }
           <div class="line">
             <div class="n">Candidate's Signature</div>
             <div class="r">{{CANDIDATE}}</div>
-            <div class="dt">Date <i></i></div>
+            <div class="signslot"></div>
           </div>
         </div>
         <div class="co">
-          <div class="stampslot">{{SEAL}}</div>
-          <div class="signslot">{{SIGN_IMG}}</div>
+          {{SEAL}}
           <div class="line">
             <div class="n">Authorized Signatory</div>
             <div class="r">For Satpuda Core Private Limited</div>
-            <div class="dt">Date <i></i></div>
+            {{SIGN_IMG}}
           </div>
         </div>
       </div>

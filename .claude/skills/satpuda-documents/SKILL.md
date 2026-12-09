@@ -193,10 +193,15 @@ its ink bounds first — rotation leaves transparent padding, and a `width: 36mm
 on a padded canvas shrinks the actual circle to about 25 mm, which is the mistake
 that made it look wrong. The signature prints 46 mm wide.
 
-The company column is 60 mm and stacks: stamp space, then the signature's own
-rule below it, then the signatory's name and `For Satpuda Core Private Limited`.
-**No designation line.** The stamp is free to ride up over the chips and body
-text above it — that is what a real one does, and it is not a bug.
+The company column is 60 mm and stacks top to bottom: **stamp space, then the
+signature below it, then the rule, then `Authorized Signatory` /
+`For Satpuda Core Private Limited`.** The label stays generic — no personal name
+and no designation on the company side. The stamp is free to ride up over the
+chips and body text above it; that is what a real one does, and it is not a bug.
+
+The signature's slot must be at least as tall as the signature renders, or it
+overflows upward and collides with the stamp: at 32 mm wide the 786x415 scan is
+about 17 mm tall, so the slot is 18 mm.
 
 **Never sign a document with the signature of the person receiving it.** Roshan's
 own offer letter is issued without `--sign`; another director signs it by hand.

@@ -1,0 +1,29 @@
+{
+  "id": "SCPL-SDE26-DGRT9R",
+  "status": "active",
+  "document": "Internship Offer Letter",
+  "reference": "SCPL/HR/OL/2026/1210",
+  "name": "Roshan Haridas Ghogale",
+  "role": "Software Engineer (Intern)",
+  "domain": "Software Development",
+  "institution": "Sadhana Shikshan Mandal's Saraswati College, Shegaon",
+  "university": "Sant Gadge Baba Amravati University (SGBAU), Amravati",
+  "issued": "2026-12-09",
+  "start": "",
+  "end": "",
+  "duration": "Six months (24 weeks)",
+  "mode": "",
+  "focus": [
+    "Python",
+    "Android",
+    "Node.js",
+    "React",
+    "PostgreSQL",
+    "SQLite",
+    "REST APIs",
+    "Cloud Deployment",
+    "Git & GitHub",
+    "Software Testing"
+  ],
+  "note": ""
+}

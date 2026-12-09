@@ -1,71 +1,89 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>{{DOCTITLE}} - {{CANDIDATE}} - Satpuda Core Private Limited</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-.lt-role { display:inline-block; background:linear-gradient(90deg,#7c3aed,#2563eb); color:#fff;
-           font-size:8.6pt; font-weight:700; letter-spacing:2.6px; text-transform:uppercase;
-           padding:5px 20px; border-radius:999px; }
-.lt-extended { text-align:center; font-size:7.4pt; font-weight:700; letter-spacing:3.4px;
-               text-transform:uppercase; color:#8b94ad; margin:3.5mm 0 0.5mm; }
-.lt-name { text-align:center; font-family:'Great Vibes',cursive; font-size:26pt; line-height:1.15;
-           color:#6d28d9; margin-bottom:3mm; word-spacing:5px; }
-.lt-cols { display:flex; gap:5mm; margin-top:1mm; }
-.lt-cols > div { flex:1; border:1px solid #e6e9f2; border-radius:9px; overflow:hidden; }
-.lt-cols h3 { font-size:8.2pt; font-weight:800; letter-spacing:1.6px; text-transform:uppercase;
-              color:#fff; padding:2.2mm 3mm; margin:0; }
-.lt-cols .a h3 { background:linear-gradient(90deg,#7c3aed,#a855f7); }
-.lt-cols .b h3 { background:linear-gradient(90deg,#2563eb,#06b6d4); }
-.lt-cols table { width:100%; }
-.lt-cols td { padding:1.25mm 3mm; font-size:8.4pt; vertical-align:top; border-bottom:1px solid #f0f2f8; }
-.lt-cols td.k { width:29mm; color:#6b7694; font-weight:600; white-space:nowrap; }
-.lt-cols td.v { color:#101a3d; font-weight:700; }
-.lt-cols tr:last-child td { border-bottom:0; }
-.lt-focus { display:flex; align-items:flex-start; gap:4mm; margin-top:3mm; }
-.lt-focus .lbl { flex:0 0 26mm; font-size:8pt; font-weight:800; letter-spacing:1.2px;
-                 text-transform:uppercase; color:#3a456b; padding-top:1mm; }
-.lt-verify { display:flex; gap:4mm; align-items:center; border:1px solid #d9cffb; border-radius:10px;
-             padding:3mm; background:#faf8ff; }
-.lt-verify img { width:27mm; height:27mm; flex:0 0 auto; }
-.lt-verify .t { font-size:9pt; font-weight:800; color:#101a3d; letter-spacing:0.6px; }
-.lt-verify .d { font-size:7.4pt; color:#6b7694; margin:1mm 0 2mm; }
-.lt-verify .idl { font-size:7pt; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:#8b94ad; }
-.lt-verify .idv { font-size:11pt; font-weight:800; color:#c026d3; letter-spacing:0.4px; }
-.lt-verify .url { font-size:7.6pt; font-weight:700; color:#2563eb; }
-.lt-bottom { display:flex; gap:5mm; margin-top:3.5mm; align-items:flex-end; page-break-inside:avoid; }
-.lt-bottom .sigs { flex:1; display:flex; gap:6mm; }
-.lt-bottom .sigs > div { flex:1; }
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter','Segoe UI',Arial,sans-serif; color: #1f2740; font-size: 9pt; line-height: 1.42;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.sheet { position: relative; width: 210mm; height: 297mm; overflow: hidden;
+         background-image: url("assets/letterhead.png");
+         background-size: 210mm 297mm; background-repeat: no-repeat; }
+/* the letterhead's header ends at 47mm, its footer starts at 267mm */
+.inner { position: absolute; left: 17mm; right: 17mm; top: 51mm; bottom: 33mm; }
+
+.ref { display: flex; justify-content: space-between; font-size: 8pt; color: #5b6480; margin-bottom: 3.5mm; }
+.ref b { color: #101a3d; }
+
+.ltitle { text-align: center; }
+.ltitle h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 19pt; font-weight: 700;
+             color: #101a3d; letter-spacing: 0.4px; }
+.lrole { display:inline-block; margin-top: 2.5mm; background: linear-gradient(90deg,#7c3aed,#2563eb);
+         color: #fff; font-size: 8pt; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase;
+         padding: 4px 18px; border-radius: 999px; }
+.lext { text-align:center; font-size: 7pt; font-weight: 700; letter-spacing: 3px;
+        text-transform: uppercase; color: #8b94ad; margin: 3.5mm 0 0; }
+.lname { text-align:center; font-family: 'Great Vibes', cursive; font-size: 25pt; line-height: 1.15;
+         color: #6d28d9; word-spacing: 5px; margin-bottom: 3mm; }
+
+p { margin-bottom: 1.9mm; text-align: justify; }
+p b { color: #101a3d; }
+
+.cols { display: flex; gap: 4mm; margin-top: 2.5mm; }
+.cols > div { flex: 1; border: 1px solid #e0e4ef; border-radius: 8px; overflow: hidden;
+              background: rgba(255,255,255,0.78); }
+.cols h3 { font-size: 7.8pt; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+           color: #fff; padding: 1.9mm 3mm; margin: 0; }
+.cols .a h3 { background: linear-gradient(90deg,#7c3aed,#a855f7); }
+.cols .b h3 { background: linear-gradient(90deg,#2563eb,#06b6d4); }
+.cols table { width: 100%; }
+.cols td { padding: 1.15mm 3mm; font-size: 8pt; vertical-align: top; border-bottom: 1px solid #eff1f7; }
+.cols td.k { width: 28mm; color: #6b7694; font-weight: 600; white-space: nowrap; }
+.cols td.v { color: #101a3d; font-weight: 700; }
+.cols tr:last-child td { border-bottom: 0; }
+
+.lfocus { display: flex; align-items: flex-start; gap: 4mm; margin-top: 2.8mm; }
+.lfocus .lbl { flex: 0 0 24mm; font-size: 7.6pt; font-weight: 800; letter-spacing: 1.1px;
+               text-transform: uppercase; color: #3a456b; padding-top: 0.8mm; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { background: rgba(238,242,255,0.85); border: 1px solid #dbe2fb; color: #2f3b63;
+        border-radius: 999px; padding: 2.5px 10px; font-size: 7.6pt; font-weight: 600; }
+
+.lbottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 5mm; align-items: flex-end; }
+.lverify { flex: 0 0 78mm; display: flex; gap: 3.2mm; align-items: center;
+           border: 1px solid #d9cffb; border-radius: 9px; padding: 2.6mm; background: rgba(250,248,255,0.9); }
+.lverify img { width: 24mm; height: 24mm; flex: 0 0 auto; }
+.lverify .t { font-size: 8.4pt; font-weight: 800; color: #101a3d; letter-spacing: 0.5px; }
+.lverify .d { font-size: 6.8pt; color: #6b7694; margin: 0.8mm 0 1.4mm; }
+.lverify .idl { font-size: 6.6pt; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #8b94ad; }
+.lverify .idv { font-size: 10pt; font-weight: 800; color: #c026d3; }
+.lverify .u { font-size: 7.2pt; font-weight: 700; color: #2563eb; }
+.sigs { flex: 1; display: flex; gap: 5mm; }
+.sigs > div { flex: 1; }
+.sigs .line { border-bottom: 1px solid #b9c0d4; height: 13mm; }
+.sigs .n { font-size: 8.2pt; font-weight: 700; color: #101a3d; margin-top: 1.8mm; }
+.sigs .r { font-size: 7.2pt; color: #6b7694; }
+.fill { display: inline-block; min-width: 30mm; border-bottom: 1px dotted #9aa3bd; }
 </style>
 </head><body>
 
-<div class="page">
-<div class="topbar"></div>
-<div class="head">
-  <div class="head-l">
-    <img src="../../assets/logo_icon.png">
-    <div class="wordmark">Satpuda <b>Core</b><span>Private Limited</span></div>
-  </div>
-  <div class="head-r">
-    <div class="tag">BILLING | MANAGEMENT | SIMPLIFIED</div>
-    <div class="nm">SATPUDA CORE PRIVATE LIMITED</div>
-    CIN: U62013ME2026PTC475941<br>www.satpudacore.in
-  </div>
-</div>
+<div class="sheet">
+<div class="inner">
 
-<div class="body">
-  <div class="meta">
+  <div class="ref">
     <div>Ref. No. <b>{{REF}}</b></div>
     <div>Date of Issue <b>{{DATE}}</b></div>
   </div>
 
-  <div class="doctitle" style="margin-bottom:0">
+  <div class="ltitle">
     <h1>{{DOCTITLE}}</h1>
-    <div style="margin-top:7px"><span class="lt-role">{{ROLE_SHORT}}</span></div>
+    <div><span class="lrole">{{ROLE_SHORT}}</span></div>
   </div>
 
-  <div class="lt-extended">This offer is proudly extended to</div>
-  <div class="lt-name">{{CANDIDATE}}</div>
+  <div class="lext">This offer is proudly extended to</div>
+  <div class="lname">{{CANDIDATE}}</div>
 
   <p><b>Dear {{FIRST_NAME}},</b></p>
   {{INTRO}}
@@ -73,10 +91,9 @@
   confidentiality of all client data, source code, business information and access credentials shared with you.
   By accepting this offer you agree to complete the tasks assigned to you to the best of your ability. Please
   sign the duplicate copy of this letter as your acceptance and send it to us at
-  <b>satpudacoreprivatelimited@gmail.com</b>.</p>
-  <p>We look forward to having you on the team. Wishing you all the very best!</p>
+  <b>satpudacoreprivatelimited@gmail.com</b>. We look forward to having you on the team.</p>
 
-  <div class="lt-cols">
+  <div class="cols">
     <div class="a">
       <h3>Candidate Details</h3>
       <table>
@@ -95,48 +112,42 @@
         <tr><td class="k">Domain</td><td class="v">{{DOMAIN}}</td></tr>
         <tr><td class="k">Start Date</td><td class="v">{{START}}</td></tr>
         <tr><td class="k">Duration</td><td class="v">{{DURATION}}</td></tr>
+        <tr><td class="k">Working Hours</td><td class="v">{{HOURS}}</td></tr>
         <tr><td class="k">Work Mode</td><td class="v">{{MODE}}</td></tr>
-        <tr><td class="k">Date of Issue</td><td class="v">{{DATE}}</td></tr>
       </table>
     </div>
   </div>
 
-  <div class="lt-focus">
+  <div class="lfocus">
     <div class="lbl">Key focus areas</div>
     <div class="chips">{{FOCUS_CHIPS}}</div>
   </div>
 
-  <div class="lt-bottom">
-    <div style="flex:0 0 86mm">
-      <div class="lt-verify">
-        <img src="{{QR}}">
-        <div>
-          <div class="t">SCAN TO VERIFY</div>
-          <div class="d">Scanning this code opens this letter's record on our website.</div>
-          <div class="idl">Credential ID</div>
-          <div class="idv">{{CREDENTIAL_ID}}</div>
-          <div class="url">satpudacore.in/verify</div>
-        </div>
+  <div class="lbottom">
+    <div class="lverify">
+      <img src="{{QR}}">
+      <div>
+        <div class="t">SCAN TO VERIFY</div>
+        <div class="d">Opens this letter's record on our website.</div>
+        <div class="idl">Credential ID</div>
+        <div class="idv">{{CREDENTIAL_ID}}</div>
+        <div class="u">satpudacore.in/verify</div>
       </div>
     </div>
     <div class="sigs">
       <div>
-        <div class="line" style="border-bottom:1px solid #b9c0d4; height:14mm"></div>
-        <div class="lbl" style="font-size:8.4pt; font-weight:700; color:#101a3d; margin-top:2mm">Candidate's Signature</div>
-        <div class="sm" style="font-size:7.6pt; color:#6b7694">{{CANDIDATE}} &nbsp;&middot;&nbsp; Date</div>
+        <div class="line"></div>
+        <div class="n">Candidate's Signature</div>
+        <div class="r">{{CANDIDATE}} &middot; Date</div>
       </div>
       <div>
-        <div class="line" style="border-bottom:1px solid #b9c0d4; height:14mm"></div>
-        <div class="lbl" style="font-size:8.4pt; font-weight:700; color:#101a3d; margin-top:2mm">For Satpuda Core Private Limited</div>
-        <div class="sm" style="font-size:7.6pt; color:#6b7694">Authorized Signatory &nbsp;&middot;&nbsp; Name, Designation &amp; Date</div>
+        <div class="line"></div>
+        <div class="n">For Satpuda Core Private Limited</div>
+        <div class="r">{{SIGNATORY}}<br>{{SIGNATORY_ROLE}} &middot; Date</div>
       </div>
     </div>
   </div>
-</div>
 
-<div class="foot">
-  <div class="strip"><b>Satpuda Core Private Limited</b> &nbsp;&middot;&nbsp; 783 Jalgaon Jamod, Wadshingi, Jalgaon, Buldhana &ndash; 443402, Maharashtra, India &nbsp;&middot;&nbsp; +91-93254 85954 &nbsp;&middot;&nbsp; satpudacoreprivatelimited@gmail.com &nbsp;&middot;&nbsp; www.satpudacore.in<br>Authenticity of this letter can be confirmed by scanning the QR code above or by writing to us with the Credential ID.</div>
-  <div class="rule"></div>
 </div>
 </div>
 

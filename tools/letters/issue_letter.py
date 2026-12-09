@@ -120,6 +120,7 @@ def main():
         "START": fmt_date(d.get("start", "")),
         "DURATION": d.get("duration", ""),
         "MODE": d.get("mode", ""),
+        "HOURS": d.get("hours", ""),
         "FOCUS_CHIPS": chips,
         "CREDENTIAL_ID": cid,
         "QR": qr_path.replace("\\", "/"),

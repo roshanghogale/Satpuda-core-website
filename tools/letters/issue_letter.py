@@ -111,14 +111,13 @@ def main():
         sp = os.path.join(sigdir, "signature.png")
         tp = os.path.join(sigdir, "stamp.png")
         if os.path.exists(tp):
-            # the stamp sits left under the rule, the signature over it on the right
-            sign_html += '<img class="st" src="%s">' % os.path.abspath(tp).replace("\\", "/")
+            seal_html = '<img src="%s">' % os.path.abspath(tp).replace("\\", "/")
         if os.path.exists(sp):
-            sign_html += '<img class="sg" src="%s">' % os.path.abspath(sp).replace("\\", "/")
+            sign_html = '<img class="sg" src="%s">' % os.path.abspath(sp).replace("\\", "/")
         if not sign_html and not seal_html:
             print("  --sign given but tools/letters/signature/ holds neither file")
-    seal_html = ('<div class="sealgap"></div>' if sign_html
-                 else '<div class="seal">COMPANY<br>SEAL</div>')
+    if not seal_html:
+        seal_html = '<div class="seal">COMPANY<br>SEAL</div>'
 
     chip_cls = d.get("chip_class", "chip")
     # the chips cycle through four colours, as on the first letter

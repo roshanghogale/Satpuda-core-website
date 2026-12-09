@@ -5,7 +5,7 @@
 <style>
 @page { size: A4; margin: 0; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter','Segoe UI',Arial,sans-serif; color: #30384f; font-size: 8.5pt; line-height: 1.38;
+body { font-family: 'Inter','Segoe UI',Arial,sans-serif; color: #30384f; font-size: 8.1pt; line-height: 1.32;
        -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 svg { display: block; }
 
@@ -26,10 +26,10 @@ svg { display: block; }
 .pill.blue b { color: #1d4ed8; }
 
 /* ---- title ---- */
-.ltitle { text-align: center; margin-top: 1.5mm; }
-.ltitle h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 19.5pt; font-weight: 700;
+.ltitle { text-align: center; margin-top: 1mm; }
+.ltitle h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 17.5pt; font-weight: 700;
              color: #141c3a; letter-spacing: 0.3px; }
-.divider { display: flex; align-items: center; justify-content: center; gap: 2mm; margin-top: 1.6mm; }
+.divider { display: flex; align-items: center; justify-content: center; gap: 2mm; margin-top: 1.2mm; }
 .divider i { display: block; width: 22mm; height: 2px; border-radius: 2px; }
 .divider i.l { background: linear-gradient(90deg,#ffffff,#7c3aed); }
 .divider i.r { background: linear-gradient(90deg,#2563eb,#ffffff); }
@@ -37,10 +37,10 @@ svg { display: block; }
                 transform: rotate(45deg); border-radius: 1px; }
 .lrole { display: inline-flex; align-items: center; gap: 2mm; margin-top: 2.2mm;
          background: linear-gradient(90deg,#7c3aed,#2563eb); color: #fff; font-size: 8.4pt; font-weight: 700;
-         letter-spacing: 2.6px; text-transform: uppercase; padding: 1.7mm 7mm; border-radius: 999px; }
+         letter-spacing: 2.6px; text-transform: uppercase; padding: 1.4mm 6.5mm; border-radius: 999px; }
 .lext { text-align: center; font-size: 7.2pt; font-weight: 700; letter-spacing: 3.4px;
-        text-transform: uppercase; color: #9aa1b8; margin-top: 1.8mm; }
-.lname { text-align: center; font-family: 'Great Vibes', cursive; font-size: 25pt; line-height: 1.75;
+        text-transform: uppercase; color: #9aa1b8; margin-top: 1.4mm; }
+.lname { text-align: center; font-family: 'Great Vibes', cursive; font-size: 21pt; line-height: 1.75;
          word-spacing: 5px; margin: -2.6mm 0 -1.6mm;
          background: linear-gradient(90deg,#6d28d9 10%,#2563eb 90%);
          -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -56,11 +56,11 @@ p b { color: #141c3a; }
 .cols { display: flex; gap: 4mm; margin-top: 0.5mm; }
 .cols > div { flex: 1; border-radius: 9px; overflow: hidden; border: 1px solid #e6e9f2; background: #fcfcff; }
 .cols h3 { display: flex; align-items: center; gap: 2mm; font-size: 8pt; font-weight: 800;
-           letter-spacing: 1.6px; text-transform: uppercase; color: #fff; padding: 1.8mm 3.2mm; }
+           letter-spacing: 1.6px; text-transform: uppercase; color: #fff; padding: 1.5mm 3.2mm; }
 .cols .a h3 { background: linear-gradient(90deg,#6d28d9,#a21caf); }
 .cols .b h3 { background: linear-gradient(90deg,#1d4ed8,#0891b2); }
 .cols table { width: 100%; }
-.cols td { padding: 0.8mm 0; font-size: 7.9pt; vertical-align: top; border-bottom: 1px solid #f0f1f7; }
+.cols td { padding: 0.6mm 0; font-size: 7.7pt; vertical-align: top; border-bottom: 1px solid #f0f1f7; }
 .cols td.k { width: 25mm; padding-left: 3.2mm; color: #767f99; font-weight: 600; white-space: nowrap; }
 .cols td.c { width: 3mm; color: #b9bfd1; }
 .cols td.v { padding-right: 3.2mm; font-weight: 700; }
@@ -69,12 +69,12 @@ p b { color: #141c3a; }
 .cols tr:last-child td { border-bottom: 0; }
 
 /* ---- focus areas ---- */
-.lfocus { display: flex; align-items: flex-start; gap: 3mm; margin-top: 1.8mm; }
+.lfocus { display: flex; align-items: flex-start; gap: 3mm; margin-top: 1.2mm; }
 .lfocus .lbl { flex: 0 0 25mm; display: flex; align-items: flex-start; gap: 1.6mm;
                font-size: 7.6pt; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase;
                color: #3a456b; line-height: 1.25; padding-top: 0.7mm; }
 .chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.chip { border-radius: 999px; padding: 2.4px 10px; font-size: 7.6pt; font-weight: 700; border: 1px solid; }
+.chip { border-radius: 999px; padding: 2px 9px; font-size: 7.3pt; font-weight: 700; border: 1px solid; }
 .chip.c0 { background: #f6f2ff; border-color: #e3d9fd; color: #6d28d9; }
 .chip.c1 { background: #eff5ff; border-color: #d8e4fc; color: #1d4ed8; }
 .chip.c2 { background: #fdf1fd; border-color: #f6d8f6; color: #a21caf; }
@@ -93,17 +93,24 @@ p b { color: #141c3a; }
 .lverify .u { display: flex; align-items: center; gap: 1.2mm; font-size: 7.2pt; font-weight: 700; color: #1d4ed8; margin-top: 0.6mm; }
 
 .sigwrap { flex: 1; }
-.forco { text-align: right; font-size: 7.6pt; font-weight: 700; color: #4a5370; }
+.forco { text-align: center; font-size: 7.6pt; font-weight: 700; color: #4a5370; margin-bottom: 1mm; }
+/* The stamp prints at the size it really is - 36mm across, measured off the 300dpi
+   scan. The slot is shorter than that on purpose: the image is absolute, so it
+   reaches up into the white space instead of pushing the whole block down. */
+.stampslot { position: relative; height: 15mm; }
+.stampslot img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+                 width: 36mm; }
+.stampslot .seal { position: absolute; bottom: 1mm; left: 50%; transform: translateX(-50%); margin: 0; }
 .seal { width: 15mm; height: 15mm; border: 1px dashed #c9bdf0; border-radius: 50%;
         margin: 0.8mm 11mm 0.8mm auto; display: flex; align-items: center; justify-content: center;
         font-size: 5.6pt; font-weight: 800; letter-spacing: 1.1px; color: #b9aee4; text-align: center; }
 .sealgap { height: 16.6mm; }
 .sealimg { display: block; width: 19mm; margin: -1mm 8mm -1.5mm auto; }
-.signslot { position: relative; height: 0; }
-.signslot .st { position: absolute; left: 3mm;  bottom: -4mm; width: 19mm; opacity: 0.93; }
-.signslot .sg { position: absolute; right: 2mm; bottom: 0.8mm; height: 11mm; }
-.sigs { display: flex; gap: 5mm; }
-.sigs > div { flex: 1; text-align: center; }
+.signslot { height: 11mm; display: flex; align-items: flex-end; justify-content: center; }
+.signslot img { width: 46mm; margin-bottom: 0.8mm; }
+.sigs { display: flex; gap: 5mm; align-items: stretch; }
+.sigs > div { flex: 1; text-align: center; display: flex; flex-direction: column; justify-content: flex-end; }
+.sigs > div.co { flex: 0 0 60mm; }
 .sigs .line { border-top: 1px solid #aeb5cb; padding-top: 1.4mm; }
 .sigs .n { font-size: 8.2pt; font-weight: 800; color: #141c3a; }
 .sigs .r { font-size: 7.1pt; color: #767f99; }
@@ -186,8 +193,6 @@ p b { color: #141c3a; }
       </div>
     </div>
     <div class="sigwrap">
-      <div class="forco">For Satpuda Core Private Limited</div>
-      {{SEAL}}
       <div class="sigs">
         <div>
           <div class="line">
@@ -196,11 +201,12 @@ p b { color: #141c3a; }
             <div class="dt">Date <i></i></div>
           </div>
         </div>
-        <div>
+        <div class="co">
+          <div class="stampslot">{{SEAL}}</div>
           <div class="signslot">{{SIGN_IMG}}</div>
           <div class="line">
             <div class="n">{{SIGNATORY}}</div>
-            <div class="r">{{SIGNATORY_ROLE}}</div>
+            <div class="r">For Satpuda Core Private Limited</div>
             <div class="dt">Date <i></i></div>
           </div>
         </div>

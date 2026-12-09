@@ -169,6 +169,58 @@ colour is enough. Then:
    the ring and lands ~30 degrees out. Then check both that angle and +180, since
    neither method knows which way is up.
 
+## Signing and stamping
+
+The director's scanned signature and the round company stamp live in
+`tools/letters/signature/` as `signature.png` and `stamp.png` — transparent PNGs,
+deskewed, cropped to their ink and matted off the paper. **That folder is
+git-ignored and must stay that way.** Anyone holding those two files can sign
+anything as the company.
+
+They are applied only when `--sign` is passed:
+
+```
+python tools/letters/issue_letter.py tools/letters/people/<name>.json --sign
+```
+
+Without the flag the document prints with blank rules and a dashed
+"COMPANY SEAL" placeholder — a document is never signed by accident.
+
+### Sizes and placement
+
+**The stamp prints at the diameter it was impressed at: 36 mm.** Crop the PNG to
+its ink bounds first — rotation leaves transparent padding, and a `width: 36mm`
+on a padded canvas shrinks the actual circle to about 25 mm, which is the mistake
+that made it look wrong. The signature prints 46 mm wide.
+
+The company column is 60 mm and stacks: stamp space, then the signature's own
+rule below it, then the signatory's name and `For Satpuda Core Private Limited`.
+**No designation line.** The stamp is free to ride up over the chips and body
+text above it — that is what a real one does, and it is not a bug.
+
+**Never sign a document with the signature of the person receiving it.** Roshan's
+own offer letter is issued without `--sign`; another director signs it by hand.
+
+### If the marks ever need re-scanning
+
+The flatbed is reachable through WIA from PowerShell (`WIA.DeviceManager`,
+property 6146 = colour intent, 6147/6148 = DPI, 6151/6152 = extent). 300 DPI
+colour is enough — at that resolution 1 px is 1/300 inch, which is how the real
+sizes above were measured. Then:
+
+1. **Look at the whole scan before processing it.** Anything left on the glass
+   gets scanned — ID cards, other people's documents. Crop to the marks and
+   delete the raw file immediately.
+2. Flatten the paper by dividing the grey channel by a `medianBlur(101)` of
+   itself, threshold around 195, take the alpha from stroke density, and colour
+   the strokes with the median of the darkest ones.
+3. Deskew a signature with PCA on its ink. **Deskew a round stamp by searching
+   rotations for the one that maximises the row-projection variance of the centre
+   text only** (inner 0.47 of the radius, so the ring is excluded) — PCA picks up
+   the ring and lands about 30 degrees out. Then check that angle and +180, since
+   neither method knows which way is up.
+4. Crop the result to its ink bounds before saving.
+
 ## Rules that are not style
 
 - A verification record holds name, role, institution, university, dates and

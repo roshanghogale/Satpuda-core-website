@@ -134,3 +134,18 @@ verification page, so a letter can be drafted before the start date is settled.
 
 **The QR opens "No record found" until the website is pushed.** Commit and push
 after issuing.
+
+## A student-founder doing the internship in their own company
+
+The policy allows it — Priority IV covers start-ups, and "encourage
+entrepreneurship" is one of its stated objectives. Two things have to be right:
+
+- The student **declares the relationship to the Department up front**.
+  `disclosure.html` is that letter. Render it with
+  `python tools/letters/render_request.py tools/letters/people/roshan.json`.
+- The **Industry Mentor is somebody else**. The mentor submits the monthly
+  evaluations that carry 30% of the marks; a student who mentors himself is
+  marking his own work, and the internship can be cancelled when that surfaces.
+
+The engagement letter from the company must likewise be signed by a director
+other than the student.

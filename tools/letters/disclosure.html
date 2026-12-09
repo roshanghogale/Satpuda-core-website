@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Internship Approval Request - {{CANDIDATE}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.to { font-size:9pt; line-height:1.5; margin-bottom:4mm; }
+.to b { color:#101a3d; }
+.subject { background:#f5f1ff; border:1px solid #e3d9ff; border-radius:8px; padding:2.6mm 4mm;
+           font-size:9.2pt; font-weight:700; color:#101a3d; margin-bottom:4mm; }
+.declare { background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; padding:3mm 4mm; }
+.declare b { color:#9a3412; }
+</style>
+</head><body>
+
+<div class="page">
+<div class="topbar"></div>
+<div class="head">
+  <div class="head-l">
+    <img src="../../assets/logo_icon.png">
+    <div class="wordmark">Satpuda <b>Core</b><span>Private Limited</span></div>
+  </div>
+  <div class="head-r">
+    <div class="tag">BILLING | MANAGEMENT | SIMPLIFIED</div>
+    <div class="nm">SATPUDA CORE PRIVATE LIMITED</div>
+    CIN: U62013ME2026PTC475941<br>www.satpudacore.in
+  </div>
+</div>
+
+<div class="body">
+  <div class="doctitle" style="margin-bottom:4mm">
+    <h1>Internship Approval Request</h1>
+    <div class="sub">Independently Secured Internship &ndash; Priority IV</div>
+  </div>
+
+  <div class="meta">
+    <div>Ref. No. <b>{{REF}}</b></div>
+    <div>Date <b>{{DATE}}</b></div>
+  </div>
+
+  <div class="to">
+    To,<br>
+    <b>The Head of Department / Internship Committee</b><br>
+    Department of Master of Computer Applications<br>
+    {{INSTITUTION}}
+  </div>
+
+  <div class="subject">Subject: Request for approval of industry internship at Satpuda Core Private Limited, with disclosure of the applicant's interest in the organisation</div>
+
+  <p>Respected Sir / Madam,</p>
+
+  <p>I, <b>{{CANDIDATE}}</b>, a student of MCA Semester&nbsp;II, wish to undertake my mandatory six-month
+  industry internship at <b>Satpuda Core Private Limited</b>, a private limited company registered under the
+  Companies Act, 2013 (CIN U62013ME2026PTC475941), operating in the information technology sector. The
+  internship falls under <b>Priority IV &mdash; Independently Secured Internships</b> of the Department's
+  Industry Internship Policy.</p>
+
+  <div class="declare">
+    <p style="margin-bottom:0"><b>Disclosure.</b> I am a <b>Director of Satpuda Core Private Limited</b>. I am
+    bringing this to the Department's notice at the outset so that the internship may be assessed with that fact
+    on record. To keep the evaluation independent, I will <b>not</b> act as my own Industry Mentor: the company
+    has appointed <b>{{MENTOR}}</b> as the Industry Mentor for this internship, and the monthly evaluations
+    required by the policy will be submitted by that mentor and not by me.</p>
+  </div>
+
+  <h2 class="sec" style="margin-top:5mm"><i>1</i> Proposed internship</h2>
+  <table class="facts">
+    <tr><td class="k">Student name</td><td class="v">{{CANDIDATE}}</td></tr>
+    <tr><td class="k">College Roll No.</td><td class="v">{{ROLL_COLLEGE}}</td></tr>
+    <tr><td class="k">University Roll No.</td><td class="v">{{ROLL_UNIVERSITY}}</td></tr>
+    <tr><td class="k">Enrollment No.</td><td class="v">{{ENROLLMENT}}</td></tr>
+    <tr><td class="k">Organisation</td><td class="v">Satpuda Core Private Limited &mdash; CIN U62013ME2026PTC475941</td></tr>
+    <tr><td class="k">Registered office</td><td class="v">783 Jalgaon Jamod, Wadshingi, Jalgaon, Buldhana &ndash; 443402, Maharashtra</td></tr>
+    <tr><td class="k">Role</td><td class="v">{{ROLE}}</td></tr>
+    <tr><td class="k">Project</td><td class="v">{{PROJECT}}</td></tr>
+    <tr><td class="k">Industry Mentor</td><td class="v">{{MENTOR}}</td></tr>
+    <tr><td class="k">Duration</td><td class="v">Six months (24 weeks), approximately 30 hours per week</td></tr>
+    <tr><td class="k">Proposed start date</td><td class="v">{{START}}</td></tr>
+    <tr><td class="k">Work mode</td><td class="v">{{MODE}}</td></tr>
+  </table>
+
+</div>
+
+<div class="foot">
+  <div class="strip"><b>Satpuda Core Private Limited</b> &nbsp;&middot;&nbsp; 783 Jalgaon Jamod, Wadshingi, Jalgaon, Buldhana &ndash; 443402, Maharashtra, India &nbsp;&middot;&nbsp; +91-93254 85954 &nbsp;&middot;&nbsp; satpudacoreprivatelimited@gmail.com &nbsp;&middot;&nbsp; www.satpudacore.in &nbsp;&middot;&nbsp; Page 1 of 2</div>
+  <div class="rule"></div>
+</div>
+</div>
+
+<div class="page">
+<div class="topbar"></div>
+<div class="head">
+  <div class="head-l">
+    <img src="../../assets/logo_icon.png">
+    <div class="wordmark">Satpuda <b>Core</b><span>Private Limited</span></div>
+  </div>
+  <div class="head-r">
+    <div class="tag">INTERNSHIP APPROVAL REQUEST</div>
+    <div class="nm">{{CANDIDATE}}</div>
+    Ref. {{REF}}
+  </div>
+</div>
+
+<div class="body">
+  <h2 class="sec"><i>2</i> Undertaking</h2>
+  <ul>
+    <li>The work assigned to me will be technical work on the company's live software products, relevant to the MCA programme outcomes, and will be carried out under the supervision of the Industry Mentor named above.</li>
+    <li>The Industry Mentor will submit the monthly evaluations through the mechanism prescribed by the College, and <b>not less than five monthly progress reports</b> will be submitted during the internship period.</li>
+    <li>The company permits periodic review by the College and will co-ordinate with the Faculty Mentor.</li>
+    <li>I will submit the internship report, present the outcomes before the College and appear for the viva-voce as required by the policy.</li>
+    <li>I request the Department to verify the legal status of the organisation, the nature of the work, the availability of the mentor and the relevance of the assigned work, and I will provide any further document required for that purpose.</li>
+  </ul>
+
+  <h2 class="sec"><i>3</i> Enclosures</h2>
+  <ul>
+    <li>Internship engagement letter from Satpuda Core Private Limited, signed by a director other than the applicant</li>
+    <li>Company profile</li>
+    <li>Internship job description and six-month work plan</li>
+    <li>Industry Mentor (reporting manager) details</li>
+    <li>Certificate of Incorporation / MCA master data for CIN U62013ME2026PTC475941</li>
+  </ul>
+
+  <p style="margin-top:4mm">I shall be grateful if the Department would consider this request and advise me of
+  anything further required. Thanking you.</p>
+
+  <div class="sign">
+    <div>
+      <div class="line"></div>
+      <div class="lbl">{{CANDIDATE}}</div>
+      <div class="sm">MCA Semester II &nbsp;&middot;&nbsp; Date</div>
+    </div>
+    <div>
+      <div class="line"></div>
+      <div class="lbl">For Satpuda Core Private Limited</div>
+      <div class="sm">{{SIGNATORY}} &nbsp;&middot;&nbsp; Director &nbsp;&middot;&nbsp; Date</div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="strip"><b>Satpuda Core Private Limited</b> &nbsp;&middot;&nbsp; 783 Jalgaon Jamod, Wadshingi, Jalgaon, Buldhana &ndash; 443402, Maharashtra, India &nbsp;&middot;&nbsp; +91-93254 85954 &nbsp;&middot;&nbsp; satpudacoreprivatelimited@gmail.com &nbsp;&middot;&nbsp; www.satpudacore.in &nbsp;&middot;&nbsp; Page 2 of 2</div>
+  <div class="rule"></div>
+</div>
+</div>
+
+</body></html>

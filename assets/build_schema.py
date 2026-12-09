@@ -57,11 +57,11 @@ HEALTH_PLANS = [
     ("Clinic Plus", "749", "Polyclinic with several doctors and a laboratory. No beds, 5 GB file "
      "storage. ₹7,490 per year. One-time setup ₹2,999."),
     ("Hospital", "1499", "Up to 20 beds, with operation theatre, IPD, obstetrics and scheme "
-     "claims. 15 GB file storage. ₹14,990 per year. One-time setup ₹4,999."),
+     "claims. 15 GB file storage. ₹14,990 per year. One-time setup ₹4,999. Technician visits included."),
     ("Hospital Plus", "2499", "20 to 50 beds with radiology, casualty, newborn and charity "
-     "modules. 30 GB file storage. ₹24,990 per year. One-time setup ₹9,999."),
+     "modules. 30 GB file storage. ₹24,990 per year. One-time setup ₹9,999. Technician visits included."),
     ("Multi-specialty", "4499", "50 to 150 beds with every module including online booking and "
-     "the voice assistant. 60 GB file storage. ₹44,990 per year. One-time setup ₹19,999."),
+     "the voice assistant. 60 GB file storage. ₹44,990 per year. One-time setup ₹19,999. Technician visits included."),
 ]
 
 HEALTH_MODULES = [
@@ -90,7 +90,7 @@ HOSPITAL_DESCRIPTION = (
     "a year costs ten months, so two months are free. A one-time setup fee of ₹1,999 to ₹19,999 "
     "applies depending on the plan. Modules not in a plan can be added on their own from ₹75 per "
     "month. Extra beds cost ₹75 per month for every 10 beds and extra file storage ₹149 per month "
-    "for every 10 GB. ABDM (ABHA) is free on every plan."
+    "for every 10 GB. ABDM (ABHA) is free on every plan. Visits by a technician are included on the Hospital, Hospital Plus and Multi-specialty plans; on the Clinic, Day-care centre and Clinic Plus plans a visit is charged by the distance and the work, told to you before the visit."
 )
 
 ORGANIZATION = {
@@ -465,7 +465,7 @@ FAQ = {
             "name": "How much does Satpuda Core Health hospital management software cost?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Satpuda Core Health hospital management software is sold on six monthly plans, prices before 18% GST: Clinic ₹399, Day-care centre ₹599, Clinic Plus ₹749, Hospital ₹1,499, Hospital Plus ₹2,499 and Multi-specialty ₹4,499 per month. Paying for a year costs ten months, so two are free, and a one-time setup fee of ₹1,999 to ₹19,999 applies depending on the plan. A module that is not in your plan can be added on its own from ₹75 per month. Extra beds are ₹75 per month for every 10 beds and extra file storage ₹149 per month for every 10 GB. ABDM (ABHA) is free on every plan.",
+                "text": "Satpuda Core Health hospital management software is sold on six monthly plans, prices before 18% GST: Clinic ₹399, Day-care centre ₹599, Clinic Plus ₹749, Hospital ₹1,499, Hospital Plus ₹2,499 and Multi-specialty ₹4,499 per month. Paying for a year costs ten months, so two are free, and a one-time setup fee of ₹1,999 to ₹19,999 applies depending on the plan. A module that is not in your plan can be added on its own from ₹75 per month. Extra beds are ₹75 per month for every 10 beds and extra file storage ₹149 per month for every 10 GB. ABDM (ABHA) is free on every plan. Visits by a technician are included on the Hospital, Hospital Plus and Multi-specialty plans; on the Clinic, Day-care centre and Clinic Plus plans a visit is charged by the distance and the work, told to you before the visit.",
             },
         },
         {

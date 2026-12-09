@@ -12,8 +12,9 @@ svg { display: block; }
 .sheet { position: relative; width: 210mm; height: 297mm; overflow: hidden;
          background-image: url("assets/letterhead.png");
          background-size: 210mm 297mm; background-repeat: no-repeat; }
-/* the letterhead's own header ends at 47mm and its footer starts at 267mm */
-.inner { position: absolute; left: 16mm; right: 16mm; top: 50mm; bottom: 32mm; }
+/* Flush with the letterhead's own rules: they run 11.01mm -> 200.26mm, the navy one
+   ends at 49.87mm and the footer one starts at 267.11mm. 4mm of air above and below. */
+.inner { position: absolute; left: 11mm; right: 9.8mm; top: 54mm; bottom: 34mm; }
 
 /* ---- ref / date pills ---- */
 .ref { display: flex; justify-content: space-between; }
@@ -25,7 +26,7 @@ svg { display: block; }
 .pill.blue b { color: #1d4ed8; }
 
 /* ---- title ---- */
-.ltitle { text-align: center; margin-top: 2mm; }
+.ltitle { text-align: center; margin-top: 1.5mm; }
 .ltitle h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 19.5pt; font-weight: 700;
              color: #141c3a; letter-spacing: 0.3px; }
 .divider { display: flex; align-items: center; justify-content: center; gap: 2mm; margin-top: 1.6mm; }
@@ -38,9 +39,9 @@ svg { display: block; }
          background: linear-gradient(90deg,#7c3aed,#2563eb); color: #fff; font-size: 8.4pt; font-weight: 700;
          letter-spacing: 2.6px; text-transform: uppercase; padding: 1.7mm 7mm; border-radius: 999px; }
 .lext { text-align: center; font-size: 7.2pt; font-weight: 700; letter-spacing: 3.4px;
-        text-transform: uppercase; color: #9aa1b8; margin-top: 2.4mm; }
-.lname { text-align: center; font-family: 'Great Vibes', cursive; font-size: 25pt; line-height: 1.1;
-         word-spacing: 5px; margin: 2.2mm 0 2mm;
+        text-transform: uppercase; color: #9aa1b8; margin-top: 1.8mm; }
+.lname { text-align: center; font-family: 'Great Vibes', cursive; font-size: 25pt; line-height: 1.75;
+         word-spacing: 5px; margin: -2.6mm 0 -1.6mm;
          background: linear-gradient(90deg,#6d28d9 10%,#2563eb 90%);
          -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -59,7 +60,7 @@ p b { color: #141c3a; }
 .cols .a h3 { background: linear-gradient(90deg,#6d28d9,#a21caf); }
 .cols .b h3 { background: linear-gradient(90deg,#1d4ed8,#0891b2); }
 .cols table { width: 100%; }
-.cols td { padding: 0.95mm 0; font-size: 7.9pt; vertical-align: top; border-bottom: 1px solid #f0f1f7; }
+.cols td { padding: 0.8mm 0; font-size: 7.9pt; vertical-align: top; border-bottom: 1px solid #f0f1f7; }
 .cols td.k { width: 25mm; padding-left: 3.2mm; color: #767f99; font-weight: 600; white-space: nowrap; }
 .cols td.c { width: 3mm; color: #b9bfd1; }
 .cols td.v { padding-right: 3.2mm; font-weight: 700; }
@@ -68,7 +69,7 @@ p b { color: #141c3a; }
 .cols tr:last-child td { border-bottom: 0; }
 
 /* ---- focus areas ---- */
-.lfocus { display: flex; align-items: flex-start; gap: 3mm; margin-top: 2.4mm; }
+.lfocus { display: flex; align-items: flex-start; gap: 3mm; margin-top: 1.8mm; }
 .lfocus .lbl { flex: 0 0 25mm; display: flex; align-items: flex-start; gap: 1.6mm;
                font-size: 7.6pt; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase;
                color: #3a456b; line-height: 1.25; padding-top: 0.7mm; }
@@ -81,9 +82,9 @@ p b { color: #141c3a; }
 
 /* ---- verify + signatures ---- */
 .lbottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 5mm; align-items: flex-end; }
-.lverify { flex: 0 0 80mm; display: flex; gap: 3.2mm; align-items: center;
-           border: 1px solid #ded3fb; border-radius: 10px; padding: 3mm; background: #fbfaff; }
-.lverify img { width: 24mm; height: 24mm; flex: 0 0 auto; }
+.lverify { flex: 0 0 76mm; display: flex; gap: 3.2mm; align-items: center;
+           border: 1px solid #ded3fb; border-radius: 10px; padding: 2.6mm; background: #fbfaff; }
+.lverify img { width: 22mm; height: 22mm; flex: 0 0 auto; }
 .lverify .t { display: flex; align-items: center; gap: 1.5mm; font-size: 8.6pt; font-weight: 800;
               color: #047857; letter-spacing: 0.4px; }
 .lverify .d { font-size: 6.8pt; color: #767f99; margin: 0.8mm 0 1.2mm; line-height: 1.3; }

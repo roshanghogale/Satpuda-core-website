@@ -170,3 +170,9 @@ leave `id` out of the certificate JSON so a new one is generated.
 **A certificate states a period that has actually been worked.** Fill `body`
 with the real start and end dates; never issue one before the internship ends,
 and never let the student sign it as the company.
+
+---
+
+The whole letterhead pipeline — geometry, house style, the issue command, the
+checks to run before delivering, and the rules about what a record may contain —
+is written up as a skill in `.claude/skills/satpuda-documents/SKILL.md`.

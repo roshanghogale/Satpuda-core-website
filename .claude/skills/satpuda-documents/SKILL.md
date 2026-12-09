@@ -1,0 +1,146 @@
+---
+name: satpuda-documents
+description: Issue a Satpuda Core offer letter, internship certificate or other document on the company letterhead, with a Credential ID, a verification QR and a one-page print-safe PDF. Use whenever a letter or certificate is being created, restyled or re-issued for a student, intern or employee.
+---
+
+# Satpuda Core letterhead documents
+
+Every document the company issues is produced from a template in `tools/letters/`,
+printed on the real letterhead, and carries a Credential ID whose QR resolves to
+`https://satpudacore.in/verify/<ID>`. Do not hand-build a one-off PDF — go through
+the issuer so the record, the QR and the PDF stay in step.
+
+## Issue a document
+
+```
+python tools/letters/issue_letter.py tools/letters/people/<name>.json
+```
+
+That single command creates the verification record, draws the QR, fills the
+template, prints the PDF to the user's Downloads folder and writes a flattened
+`(print-safe)` copy beside it. Print the `(print-safe)` one — the regular PDF
+keeps live text but some printer drivers choke on its gradients.
+
+### The person file
+
+```json
+{
+  "id": "SCPL-SDE26-DGRT9R",          // omit on a first issue; pin it afterwards
+  "code": "SDE",                       // 3 letters, used in the generated ID
+  "template": "letter.html",           // or "certificate.html"
+  "chip_class": "chip",                // "cchip" for certificate.html
+  "document": "Internship Offer Letter",
+  "doctitle": "Internship Offer Letter",
+  "reference": "SCPL/HR/OL/2026/1210",
+  "issued": "2026-12-09",
+  "name": "...", "first_name": "...",
+  "role": "Software Engineer (Intern)", "role_short": "Software Engineer",
+  "domain": "Software Development",
+  "roll_college": "", "roll_university": "", "enrollment": "",
+  "institution": "Sadhana Shikshan Mandal's Saraswati College, Shegaon",
+  "university": "Sant Gadge Baba Amravati University (SGBAU), Amravati",
+  "start": "", "duration": "Six months (24 weeks)",
+  "hours": "Approximately 30 hours per week", "mode": "",
+  "focus": ["..."],                    // chips; they cycle through four colours
+  "intro": "<p>...</p>",               // letter only
+  "body":  "<p>...</p>",               // certificate only
+  "signatory": "", "signatory_role": "Authorized Signatory"
+}
+```
+
+Any empty field becomes a dotted line to be filled in by hand — except
+`focus`, `intro`, `body` and `qr`. **Pin the generated `id` back into the file**
+after the first issue, or re-issuing mints a second ID and the printed QR dies.
+
+A certificate needs its **own** Credential ID, separate from the offer letter —
+an offer and a completion are two different claims.
+
+## The letterhead, measured
+
+`tools/letters/assets/letterhead.png` is the A4 render of the company
+letterhead. Its own rules were measured off the artwork and the templates are
+built to them — do not guess these numbers:
+
+| | |
+|---|---|
+| Header navy rule | 49.10 – 49.87 mm |
+| Footer rule | 267.11 – 267.96 mm |
+| Both rules span | 11.01 mm → 200.26 mm |
+
+So every template uses:
+
+```css
+.inner { position: absolute; left: 11mm; right: 9.8mm; top: 54mm; bottom: 34mm; }
+```
+
+Content is flush with the rules left and right, with 4 mm of air above and below.
+**That leaves 209 mm of height.** Anything that does not fit must be tightened,
+not allowed to run over — the footer block is anchored to the bottom and silently
+overlaps whatever grows into it.
+
+## The house style
+
+Both templates share it; keep any new one consistent.
+
+- **Fonts** — Inter for everything, Playfair Display for the document title,
+  Great Vibes for the recipient's name.
+- **Colours** — purple `#6d28d9`, blue `#1d4ed8`, magenta `#a21caf`,
+  green `#047857`, navy text `#141c3a`, muted `#767f99`.
+- **Ref. No. / Date of Issue** as rounded pills at the top, purple left, blue right.
+- **Title** centred in Playfair, with a gradient rule and a rotated diamond under it.
+- **Recipient's name** in Great Vibes with a purple→blue gradient.
+- **Focus chips** cycling `c0`–`c3` through the four colours.
+- **Verify block** — QR, green shield icon, "SCAN TO VERIFY", Credential ID in
+  magenta, globe icon and `www.satpudacore.in`.
+- **Signature area** — dashed "COMPANY SEAL" circle above the signature rules.
+
+### Great Vibes clips if you let it
+
+The name's gradient is painted with `background-clip: text`, which clips to the
+**line box**. A tight `line-height` cuts the ascenders and descenders clean off.
+Use `line-height: 1.55`–`1.75` and pull the block back with negative margins so
+the tall box costs no extra page height.
+
+## Check before delivering
+
+Never deliver a document without running these:
+
+```
+python - <<'PY'
+import glob, numpy as np, cv2, pypdfium2 as pdfium
+for f in glob.glob(r"C:/Users/win10/Downloads/Satpuda Core*.pdf"):
+    if "print-safe" in f: continue
+    d = pdfium.PdfDocument(f)
+    img = d[0].render(scale=4).to_pil().convert("RGB"); W, H = img.size
+    ink = (255 - np.array(img).astype(int)).max(axis=2) > 25
+    rows = ink[:, int(12/210*W):int(199/210*W)].sum(axis=1)
+    mm = lambda v: int(v/297*H)
+    b = np.nonzero(rows[mm(51):mm(266)] > 3)[0]
+    g = np.array(d[0].render(scale=3).to_pil().convert("L")); qr = ""
+    for t in (235, 215, 195, 175, 155):
+        _, bw = cv2.threshold(g, t, 255, cv2.THRESH_BINARY)
+        qr, _, _ = cv2.QRCodeDetector().detectAndDecode(bw)
+        if qr: break
+    print(f.split(" - ")[-1], "pages", len(d),
+          "content %.1f..%.1fmm" % (51+b[0]/H*297, 51+b[-1]/H*297), "qr", qr or "FAIL")
+PY
+```
+
+- **one page**, always
+- **content between 54.0 mm and 263.0 mm** — outside that it is overlapping the
+  letterhead or the footer block
+- **the QR decodes** to the right Credential ID
+
+## Rules that are not style
+
+- A verification record holds name, role, institution, university, dates and
+  status **only**. Never roll numbers, enrolment numbers, phone numbers,
+  addresses, emails or marks — the record is public to anyone who scans.
+- **A certificate states a period that has actually been worked.** Never issue
+  one before the internship ends, and never invent the dates.
+- A student who is also a director of the company does not sign their own
+  document. Another director signs, and the Industry Mentor is somebody else —
+  that mentor files the monthly evaluations worth 30% of the student's marks.
+  See `tools/letters/disclosure.html` for the declaration that goes to the college.
+- `/tools` is kept off the public site by a rule in `_redirects`, so the blank
+  letterhead is not downloadable.

@@ -65,6 +65,8 @@ def main():
     p.add_argument("--out", default=os.path.join(os.path.expanduser("~"), "Downloads"))
     p.add_argument("--style", choices=["plain", "gradient"], default="gradient")
     p.add_argument("--no-flatten", action="store_true")
+    p.add_argument("--sign", action="store_true",
+                   help="stamp and sign the document using tools/letters/signature/")
     a = p.parse_args()
 
     d = json.load(io.open(a.person, encoding="utf-8"))
@@ -100,6 +102,24 @@ def main():
     print("Verify URL    : %s" % url)
 
     # 3. fill the letter
+    # The scanned signature and stamp live in tools/letters/signature/, which is
+    # git-ignored. They are only applied when --sign is passed, so a document is
+    # never signed by accident.
+    sign_html = seal_html = ""
+    if a.sign:
+        sigdir = os.path.join(HERE, "signature")
+        sp = os.path.join(sigdir, "signature.png")
+        tp = os.path.join(sigdir, "stamp.png")
+        if os.path.exists(tp):
+            # the stamp sits left under the rule, the signature over it on the right
+            sign_html += '<img class="st" src="%s">' % os.path.abspath(tp).replace("\\", "/")
+        if os.path.exists(sp):
+            sign_html += '<img class="sg" src="%s">' % os.path.abspath(sp).replace("\\", "/")
+        if not sign_html and not seal_html:
+            print("  --sign given but tools/letters/signature/ holds neither file")
+    seal_html = ('<div class="sealgap"></div>' if sign_html
+                 else '<div class="seal">COMPANY<br>SEAL</div>')
+
     chip_cls = d.get("chip_class", "chip")
     # the chips cycle through four colours, as on the first letter
     chips = "".join('<span class="%s c%d">%s</span>' % (chip_cls, i % 4, f)
@@ -130,8 +150,10 @@ def main():
         "BODY": d.get("body", ""),
         "SIGNATORY": d.get("signatory", ""),
         "SIGNATORY_ROLE": d.get("signatory_role", ""),
+        "SEAL": seal_html,
+        "SIGN_IMG": sign_html,
     }
-    never_dotted = {"FOCUS_CHIPS", "INTRO", "BODY", "QR"}
+    never_dotted = {"FOCUS_CHIPS", "INTRO", "BODY", "QR", "SEAL", "SIGN_IMG"}
     template = d.get("template", "letter.html")
     src = io.open(os.path.join(HERE, template), encoding="utf-8").read()
     for k, v in tokens.items():

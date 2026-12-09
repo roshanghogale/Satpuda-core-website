@@ -131,6 +131,44 @@ PY
   letterhead or the footer block
 - **the QR decodes** to the right Credential ID
 
+## Signing and stamping
+
+The director's scanned signature and the round company stamp live in
+`tools/letters/signature/` as `signature.png` and `stamp.png` — transparent PNGs,
+deskewed, with the paper matted out. **That folder is git-ignored and must stay
+that way.** Anyone holding those two files can sign anything as the company.
+
+They are applied only when `--sign` is passed:
+
+```
+python tools/letters/issue_letter.py tools/letters/people/<name>.json --sign
+```
+
+Without the flag the document prints with blank signature rules and a dashed
+"COMPANY SEAL" placeholder, which is the default — a document is never signed by
+accident. The stamp straddles the rule on the left, the signature sits over it on
+the right, and `signatory` / `signatory_role` print underneath.
+
+**Never sign a document with the signature of the person receiving it.** Roshan's
+own offer letter is issued without `--sign`; another director signs it by hand.
+
+### If the marks ever need re-scanning
+
+The flatbed is reachable through WIA from PowerShell (`WIA.DeviceManager`,
+property 6146 = colour intent, 6147/6148 = DPI, 6151/6152 = extent). 300 DPI
+colour is enough. Then:
+
+1. **Look at the whole scan before processing it.** Anything on the glass gets
+   scanned — ID cards, other people's documents. Crop to the marks and delete the
+   raw file immediately.
+2. Flatten the paper by dividing the grey channel by a `medianBlur(101)` of itself,
+   threshold around 195, and take the alpha from the stroke density.
+3. Deskew a signature with PCA on its ink. **Deskew a round stamp by searching
+   rotations for the one that maximises the row-projection variance of the centre
+   text only** (inner 0.47 of the radius, so the ring is excluded) — PCA picks up
+   the ring and lands ~30 degrees out. Then check both that angle and +180, since
+   neither method knows which way is up.
+
 ## Rules that are not style
 
 - A verification record holds name, role, institution, university, dates and

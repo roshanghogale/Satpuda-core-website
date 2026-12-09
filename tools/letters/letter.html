@@ -97,6 +97,11 @@ p b { color: #141c3a; }
 .seal { width: 15mm; height: 15mm; border: 1px dashed #c9bdf0; border-radius: 50%;
         margin: 0.8mm 11mm 0.8mm auto; display: flex; align-items: center; justify-content: center;
         font-size: 5.6pt; font-weight: 800; letter-spacing: 1.1px; color: #b9aee4; text-align: center; }
+.sealgap { height: 16.6mm; }
+.sealimg { display: block; width: 19mm; margin: -1mm 8mm -1.5mm auto; }
+.signslot { position: relative; height: 0; }
+.signslot .st { position: absolute; left: 3mm;  bottom: -4mm; width: 19mm; opacity: 0.93; }
+.signslot .sg { position: absolute; right: 2mm; bottom: 0.8mm; height: 11mm; }
 .sigs { display: flex; gap: 5mm; }
 .sigs > div { flex: 1; text-align: center; }
 .sigs .line { border-top: 1px solid #aeb5cb; padding-top: 1.4mm; }
@@ -182,7 +187,7 @@ p b { color: #141c3a; }
     </div>
     <div class="sigwrap">
       <div class="forco">For Satpuda Core Private Limited</div>
-      <div class="seal">COMPANY<br>SEAL</div>
+      {{SEAL}}
       <div class="sigs">
         <div>
           <div class="line">
@@ -192,8 +197,9 @@ p b { color: #141c3a; }
           </div>
         </div>
         <div>
+          <div class="signslot">{{SIGN_IMG}}</div>
           <div class="line">
-            <div class="n">Authorized Signatory</div>
+            <div class="n">{{SIGNATORY}}</div>
             <div class="r">{{SIGNATORY_ROLE}}</div>
             <div class="dt">Date <i></i></div>
           </div>

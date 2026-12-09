@@ -1,0 +1,4 @@
+
+# Scanned signature and company stamp - never commit these.
+# Anyone holding them can sign a document as the company.
+tools/letters/signature/

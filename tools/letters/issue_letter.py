@@ -101,7 +101,9 @@ def main():
 
     # 3. fill the letter
     chip_cls = d.get("chip_class", "chip")
-    chips = "".join('<span class="%s">%s</span>' % (chip_cls, f) for f in d.get("focus", []))
+    # the chips cycle through four colours, as on the first letter
+    chips = "".join('<span class="%s c%d">%s</span>' % (chip_cls, i % 4, f)
+                    for i, f in enumerate(d.get("focus", [])))
     first = d.get("first_name") or d["name"].split()[0]
     tokens = {
         "DOCTITLE": d.get("doctitle", "Internship Offer Letter"),

@@ -5,67 +5,105 @@
 <style>
 @page { size: A4; margin: 0; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter','Segoe UI',Arial,sans-serif; color: #1f2740; font-size: 9pt; line-height: 1.42;
+body { font-family: 'Inter','Segoe UI',Arial,sans-serif; color: #30384f; font-size: 8.5pt; line-height: 1.38;
        -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+svg { display: block; }
 
 .sheet { position: relative; width: 210mm; height: 297mm; overflow: hidden;
          background-image: url("assets/letterhead.png");
          background-size: 210mm 297mm; background-repeat: no-repeat; }
-/* the letterhead's header ends at 47mm, its footer starts at 267mm */
-.inner { position: absolute; left: 17mm; right: 17mm; top: 51mm; bottom: 33mm; }
+/* the letterhead's own header ends at 47mm and its footer starts at 267mm */
+.inner { position: absolute; left: 16mm; right: 16mm; top: 50mm; bottom: 32mm; }
 
-.ref { display: flex; justify-content: space-between; font-size: 8pt; color: #5b6480; margin-bottom: 3.5mm; }
-.ref b { color: #101a3d; }
+/* ---- ref / date pills ---- */
+.ref { display: flex; justify-content: space-between; }
+.pill { background: #f4f2ff; border: 1px solid #e2ddfb; border-radius: 999px;
+        padding: 1.2mm 4.5mm; font-size: 7.8pt; }
+.pill span { color: #7b8299; font-weight: 600; }
+.pill b { color: #6d28d9; font-weight: 800; letter-spacing: 0.2px; }
+.pill.blue { background: #eff5ff; border-color: #d9e4fb; }
+.pill.blue b { color: #1d4ed8; }
 
-.ltitle { text-align: center; }
-.ltitle h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 19pt; font-weight: 700;
-             color: #101a3d; letter-spacing: 0.4px; }
-.lrole { display:inline-block; margin-top: 2.5mm; background: linear-gradient(90deg,#7c3aed,#2563eb);
-         color: #fff; font-size: 8pt; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase;
-         padding: 4px 18px; border-radius: 999px; }
-.lext { text-align:center; font-size: 7pt; font-weight: 700; letter-spacing: 3px;
-        text-transform: uppercase; color: #8b94ad; margin: 3.5mm 0 0; }
-.lname { text-align:center; font-family: 'Great Vibes', cursive; font-size: 25pt; line-height: 1.15;
-         color: #6d28d9; word-spacing: 5px; margin-bottom: 3mm; }
+/* ---- title ---- */
+.ltitle { text-align: center; margin-top: 2mm; }
+.ltitle h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 19.5pt; font-weight: 700;
+             color: #141c3a; letter-spacing: 0.3px; }
+.divider { display: flex; align-items: center; justify-content: center; gap: 2mm; margin-top: 1.6mm; }
+.divider i { display: block; width: 22mm; height: 2px; border-radius: 2px; }
+.divider i.l { background: linear-gradient(90deg,#ffffff,#7c3aed); }
+.divider i.r { background: linear-gradient(90deg,#2563eb,#ffffff); }
+.divider .dot { width: 2.4mm; height: 2.4mm; background: linear-gradient(135deg,#7c3aed,#2563eb);
+                transform: rotate(45deg); border-radius: 1px; }
+.lrole { display: inline-flex; align-items: center; gap: 2mm; margin-top: 2.2mm;
+         background: linear-gradient(90deg,#7c3aed,#2563eb); color: #fff; font-size: 8.4pt; font-weight: 700;
+         letter-spacing: 2.6px; text-transform: uppercase; padding: 1.7mm 7mm; border-radius: 999px; }
+.lext { text-align: center; font-size: 7.2pt; font-weight: 700; letter-spacing: 3.4px;
+        text-transform: uppercase; color: #9aa1b8; margin-top: 2.4mm; }
+.lname { text-align: center; font-family: 'Great Vibes', cursive; font-size: 25pt; line-height: 1.1;
+         word-spacing: 5px; margin: 2.2mm 0 2mm;
+         background: linear-gradient(90deg,#6d28d9 10%,#2563eb 90%);
+         -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-p { margin-bottom: 1.9mm; text-align: justify; }
-p b { color: #101a3d; }
+/* ---- body ---- */
+.greet { font-weight: 700; color: #141c3a; margin-bottom: 1.5mm; }
+p { margin-bottom: 1.8mm; text-align: justify; }
+p b { color: #141c3a; }
+.hl { color: #7c3aed; font-weight: 700; }
+.hl2 { color: #1d4ed8; font-weight: 700; }
 
-.cols { display: flex; gap: 4mm; margin-top: 2.5mm; }
-.cols > div { flex: 1; border: 1px solid #e0e4ef; border-radius: 8px; overflow: hidden;
-              background: rgba(255,255,255,0.78); }
-.cols h3 { font-size: 7.8pt; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
-           color: #fff; padding: 1.9mm 3mm; margin: 0; }
-.cols .a h3 { background: linear-gradient(90deg,#7c3aed,#a855f7); }
-.cols .b h3 { background: linear-gradient(90deg,#2563eb,#06b6d4); }
+/* ---- the two detail boxes ---- */
+.cols { display: flex; gap: 4mm; margin-top: 0.5mm; }
+.cols > div { flex: 1; border-radius: 9px; overflow: hidden; border: 1px solid #e6e9f2; background: #fcfcff; }
+.cols h3 { display: flex; align-items: center; gap: 2mm; font-size: 8pt; font-weight: 800;
+           letter-spacing: 1.6px; text-transform: uppercase; color: #fff; padding: 1.8mm 3.2mm; }
+.cols .a h3 { background: linear-gradient(90deg,#6d28d9,#a21caf); }
+.cols .b h3 { background: linear-gradient(90deg,#1d4ed8,#0891b2); }
 .cols table { width: 100%; }
-.cols td { padding: 1.15mm 3mm; font-size: 8pt; vertical-align: top; border-bottom: 1px solid #eff1f7; }
-.cols td.k { width: 28mm; color: #6b7694; font-weight: 600; white-space: nowrap; }
-.cols td.v { color: #101a3d; font-weight: 700; }
+.cols td { padding: 0.95mm 0; font-size: 7.9pt; vertical-align: top; border-bottom: 1px solid #f0f1f7; }
+.cols td.k { width: 25mm; padding-left: 3.2mm; color: #767f99; font-weight: 600; white-space: nowrap; }
+.cols td.c { width: 3mm; color: #b9bfd1; }
+.cols td.v { padding-right: 3.2mm; font-weight: 700; }
+.cols .a td.v { color: #6d28d9; }
+.cols .b td.v { color: #141c3a; }
 .cols tr:last-child td { border-bottom: 0; }
 
-.lfocus { display: flex; align-items: flex-start; gap: 4mm; margin-top: 2.8mm; }
-.lfocus .lbl { flex: 0 0 24mm; font-size: 7.6pt; font-weight: 800; letter-spacing: 1.1px;
-               text-transform: uppercase; color: #3a456b; padding-top: 0.8mm; }
+/* ---- focus areas ---- */
+.lfocus { display: flex; align-items: flex-start; gap: 3mm; margin-top: 2.4mm; }
+.lfocus .lbl { flex: 0 0 25mm; display: flex; align-items: flex-start; gap: 1.6mm;
+               font-size: 7.6pt; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase;
+               color: #3a456b; line-height: 1.25; padding-top: 0.7mm; }
 .chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.chip { background: rgba(238,242,255,0.85); border: 1px solid #dbe2fb; color: #2f3b63;
-        border-radius: 999px; padding: 2.5px 10px; font-size: 7.6pt; font-weight: 600; }
+.chip { border-radius: 999px; padding: 2.4px 10px; font-size: 7.6pt; font-weight: 700; border: 1px solid; }
+.chip.c0 { background: #f6f2ff; border-color: #e3d9fd; color: #6d28d9; }
+.chip.c1 { background: #eff5ff; border-color: #d8e4fc; color: #1d4ed8; }
+.chip.c2 { background: #fdf1fd; border-color: #f6d8f6; color: #a21caf; }
+.chip.c3 { background: #edfaf4; border-color: #cfeee1; color: #047857; }
 
+/* ---- verify + signatures ---- */
 .lbottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 5mm; align-items: flex-end; }
-.lverify { flex: 0 0 78mm; display: flex; gap: 3.2mm; align-items: center;
-           border: 1px solid #d9cffb; border-radius: 9px; padding: 2.6mm; background: rgba(250,248,255,0.9); }
+.lverify { flex: 0 0 80mm; display: flex; gap: 3.2mm; align-items: center;
+           border: 1px solid #ded3fb; border-radius: 10px; padding: 3mm; background: #fbfaff; }
 .lverify img { width: 24mm; height: 24mm; flex: 0 0 auto; }
-.lverify .t { font-size: 8.4pt; font-weight: 800; color: #101a3d; letter-spacing: 0.5px; }
-.lverify .d { font-size: 6.8pt; color: #6b7694; margin: 0.8mm 0 1.4mm; }
-.lverify .idl { font-size: 6.6pt; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #8b94ad; }
-.lverify .idv { font-size: 10pt; font-weight: 800; color: #c026d3; }
-.lverify .u { font-size: 7.2pt; font-weight: 700; color: #2563eb; }
-.sigs { flex: 1; display: flex; gap: 5mm; }
-.sigs > div { flex: 1; }
-.sigs .line { border-bottom: 1px solid #b9c0d4; height: 13mm; }
-.sigs .n { font-size: 8.2pt; font-weight: 700; color: #101a3d; margin-top: 1.8mm; }
-.sigs .r { font-size: 7.2pt; color: #6b7694; }
-.fill { display: inline-block; min-width: 30mm; border-bottom: 1px dotted #9aa3bd; }
+.lverify .t { display: flex; align-items: center; gap: 1.5mm; font-size: 8.6pt; font-weight: 800;
+              color: #047857; letter-spacing: 0.4px; }
+.lverify .d { font-size: 6.8pt; color: #767f99; margin: 0.8mm 0 1.2mm; line-height: 1.3; }
+.lverify .idl { font-size: 6.7pt; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #9aa1b8; }
+.lverify .idv { font-size: 10.5pt; font-weight: 800; color: #c026d3; letter-spacing: 0.2px; }
+.lverify .u { display: flex; align-items: center; gap: 1.2mm; font-size: 7.2pt; font-weight: 700; color: #1d4ed8; margin-top: 0.6mm; }
+
+.sigwrap { flex: 1; }
+.forco { text-align: right; font-size: 7.6pt; font-weight: 700; color: #4a5370; }
+.seal { width: 15mm; height: 15mm; border: 1px dashed #c9bdf0; border-radius: 50%;
+        margin: 0.8mm 11mm 0.8mm auto; display: flex; align-items: center; justify-content: center;
+        font-size: 5.6pt; font-weight: 800; letter-spacing: 1.1px; color: #b9aee4; text-align: center; }
+.sigs { display: flex; gap: 5mm; }
+.sigs > div { flex: 1; text-align: center; }
+.sigs .line { border-top: 1px solid #aeb5cb; padding-top: 1.4mm; }
+.sigs .n { font-size: 8.2pt; font-weight: 800; color: #141c3a; }
+.sigs .r { font-size: 7.1pt; color: #767f99; }
+.sigs .dt { font-size: 7.1pt; color: #767f99; margin-top: 1.6mm; }
+.sigs .dt i { display: inline-block; min-width: 20mm; border-bottom: 1px solid #ccd1e0; }
+.fill { display: inline-block; min-width: 28mm; border-bottom: 1px solid #ccd1e0; }
 </style>
 </head><body>
 
@@ -73,53 +111,60 @@ p b { color: #101a3d; }
 <div class="inner">
 
   <div class="ref">
-    <div>Ref. No. <b>{{REF}}</b></div>
-    <div>Date of Issue <b>{{DATE}}</b></div>
+    <div class="pill"><span>Ref. No.</span>&nbsp; <b>{{REF}}</b></div>
+    <div class="pill blue"><span>Date of Issue</span>&nbsp; <b>{{DATE}}</b></div>
   </div>
 
   <div class="ltitle">
     <h1>{{DOCTITLE}}</h1>
-    <div><span class="lrole">{{ROLE_SHORT}}</span></div>
+    <div class="divider"><i class="l"></i><div class="dot"></div><i class="r"></i></div>
+    <div><span class="lrole">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="#fff"><path d="M8 0.6l2 4.1 4.5.6-3.3 3.2.8 4.5L8 10.9l-4 2.1.8-4.5L1.5 5.3 6 4.7z"/></svg>
+      {{ROLE_SHORT}}</span></div>
   </div>
 
   <div class="lext">This offer is proudly extended to</div>
   <div class="lname">{{CANDIDATE}}</div>
 
-  <p><b>Dear {{FIRST_NAME}},</b></p>
+  <div class="greet">Dear {{FIRST_NAME}},</div>
   {{INTRO}}
   <p>Your internship will be governed by the company's internship terms and code of conduct, including the
-  confidentiality of all client data, source code, business information and access credentials shared with you.
-  By accepting this offer you agree to complete the tasks assigned to you to the best of your ability. Please
-  sign the duplicate copy of this letter as your acceptance and send it to us at
-  <b>satpudacoreprivatelimited@gmail.com</b>. We look forward to having you on the team.</p>
+  confidentiality of all client data, source code and access credentials shared with you. By accepting this
+  offer you agree to complete the tasks assigned to you to the best of your ability. Please sign the duplicate
+  copy of this letter as your acceptance and send it to us at
+  <b>satpudacoreprivatelimited@gmail.com</b>.</p>
+  <p>We look forward to having you on the team. Wishing you all the very best!</p>
 
   <div class="cols">
     <div class="a">
-      <h3>Candidate Details</h3>
+      <h3><svg width="12" height="12" viewBox="0 0 16 16" fill="#fff"><circle cx="8" cy="4.4" r="3.1"/><path d="M8 8.6c-3.2 0-5.8 1.9-5.8 4.3V15h11.6v-2.1c0-2.4-2.6-4.3-5.8-4.3z"/></svg> Candidate Details</h3>
       <table>
-        <tr><td class="k">Candidate Name</td><td class="v">{{CANDIDATE}}</td></tr>
-        <tr><td class="k">College Roll No.</td><td class="v">{{ROLL_COLLEGE}}</td></tr>
-        <tr><td class="k">University Roll No.</td><td class="v">{{ROLL_UNIVERSITY}}</td></tr>
-        <tr><td class="k">Enrollment No.</td><td class="v">{{ENROLLMENT}}</td></tr>
-        <tr><td class="k">Institution</td><td class="v">{{INSTITUTION}}</td></tr>
-        <tr><td class="k">University</td><td class="v">{{UNIVERSITY}}</td></tr>
+        <tr><td class="k">Candidate Name</td><td class="c">:</td><td class="v">{{CANDIDATE}}</td></tr>
+        <tr><td class="k">College Roll No.</td><td class="c">:</td><td class="v">{{ROLL_COLLEGE}}</td></tr>
+        <tr><td class="k">University Roll No.</td><td class="c">:</td><td class="v">{{ROLL_UNIVERSITY}}</td></tr>
+        <tr><td class="k">Enrollment No.</td><td class="c">:</td><td class="v">{{ENROLLMENT}}</td></tr>
+        <tr><td class="k">Institution</td><td class="c">:</td><td class="v">{{INSTITUTION}}</td></tr>
+        <tr><td class="k">University</td><td class="c">:</td><td class="v">{{UNIVERSITY}}</td></tr>
       </table>
     </div>
     <div class="b">
-      <h3>Internship Details</h3>
+      <h3><svg width="12" height="12" viewBox="0 0 16 16" fill="#fff"><path d="M6 1.6h4a1 1 0 011 1v1.2h3a1 1 0 011 1V13a1 1 0 01-1 1H2a1 1 0 01-1-1V4.8a1 1 0 011-1h3V2.6a1 1 0 011-1zm.4 2.2h3.2V3H6.4z"/></svg> Internship Details</h3>
       <table>
-        <tr><td class="k">Role</td><td class="v">{{ROLE}}</td></tr>
-        <tr><td class="k">Domain</td><td class="v">{{DOMAIN}}</td></tr>
-        <tr><td class="k">Start Date</td><td class="v">{{START}}</td></tr>
-        <tr><td class="k">Duration</td><td class="v">{{DURATION}}</td></tr>
-        <tr><td class="k">Working Hours</td><td class="v">{{HOURS}}</td></tr>
-        <tr><td class="k">Work Mode</td><td class="v">{{MODE}}</td></tr>
+        <tr><td class="k">Role</td><td class="c">:</td><td class="v">{{ROLE}}</td></tr>
+        <tr><td class="k">Domain</td><td class="c">:</td><td class="v">{{DOMAIN}}</td></tr>
+        <tr><td class="k">Start Date</td><td class="c">:</td><td class="v">{{START}}</td></tr>
+        <tr><td class="k">Duration</td><td class="c">:</td><td class="v">{{DURATION}}</td></tr>
+        <tr><td class="k">Working Hours</td><td class="c">:</td><td class="v">{{HOURS}}</td></tr>
+        <tr><td class="k">Work Mode</td><td class="c">:</td><td class="v">{{MODE}}</td></tr>
       </table>
     </div>
   </div>
 
   <div class="lfocus">
-    <div class="lbl">Key focus areas</div>
+    <div class="lbl">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="#6d28d9" style="flex:0 0 auto;margin-top:1px"><path d="M8 1L1 4.6l7 3.6 7-3.6zM1 7.6l7 3.6 7-3.6-1.7-.9L8 9.4 2.7 6.7zM1 10.9l7 3.6 7-3.6-1.7-.9L8 12.7 2.7 10z"/></svg>
+      <span>Key Focus Areas</span>
+    </div>
     <div class="chips">{{FOCUS_CHIPS}}</div>
   </div>
 
@@ -127,23 +172,31 @@ p b { color: #101a3d; }
     <div class="lverify">
       <img src="{{QR}}">
       <div>
-        <div class="t">SCAN TO VERIFY</div>
-        <div class="d">Opens this letter's record on our website.</div>
+        <div class="t"><svg width="12" height="12" viewBox="0 0 16 16" fill="#047857"><path d="M8 .7l6 2.3v4.4c0 3.6-2.5 6.9-6 7.9-3.5-1-6-4.3-6-7.9V3zM7 10.9l4.2-4.2-1.1-1.1L7 8.7 5.6 7.3 4.5 8.4z"/></svg> SCAN TO VERIFY</div>
+        <div class="d">Scan the QR code to view and confirm this offer letter's details.</div>
         <div class="idl">Credential ID</div>
         <div class="idv">{{CREDENTIAL_ID}}</div>
-        <div class="u">satpudacore.in/verify</div>
+        <div class="u"><svg width="10" height="10" viewBox="0 0 16 16" fill="#1d4ed8"><path d="M8 .8a7.2 7.2 0 100 14.4A7.2 7.2 0 008 .8zm4.9 4.6h-2a11 11 0 00-1-2.8 5.8 5.8 0 013 2.8zM8 2.3c.5.7.9 1.8 1.2 3.1H6.8C7.1 4.1 7.5 3 8 2.3zM2.4 9.4a5.6 5.6 0 010-2.8h2.3a13 13 0 000 2.8zm.7 1.4h2a11 11 0 001 2.8 5.8 5.8 0 01-3-2.8zm2-5.4h-2a5.8 5.8 0 013-2.8 11 11 0 00-1 2.8zM8 13.9c-.5-.7-.9-1.8-1.2-3.1h2.4c-.3 1.3-.7 2.4-1.2 3.1zm1.5-4.5h-3a11.6 11.6 0 010-2.8h3a11.6 11.6 0 010 2.8zm.4 4.3a11 11 0 001-2.8h2a5.8 5.8 0 01-3 2.8zm1.3-4.3a13 13 0 000-2.8h2.3a5.6 5.6 0 010 2.8z"/></svg> www.satpudacore.in</div>
       </div>
     </div>
-    <div class="sigs">
-      <div>
-        <div class="line"></div>
-        <div class="n">Candidate's Signature</div>
-        <div class="r">{{CANDIDATE}} &middot; Date</div>
-      </div>
-      <div>
-        <div class="line"></div>
-        <div class="n">For Satpuda Core Private Limited</div>
-        <div class="r">{{SIGNATORY}}<br>{{SIGNATORY_ROLE}} &middot; Date</div>
+    <div class="sigwrap">
+      <div class="forco">For Satpuda Core Private Limited</div>
+      <div class="seal">COMPANY<br>SEAL</div>
+      <div class="sigs">
+        <div>
+          <div class="line">
+            <div class="n">Candidate's Signature</div>
+            <div class="r">{{CANDIDATE}}</div>
+            <div class="dt">Date <i></i></div>
+          </div>
+        </div>
+        <div>
+          <div class="line">
+            <div class="n">Authorized Signatory</div>
+            <div class="r">{{SIGNATORY_ROLE}}</div>
+            <div class="dt">Date <i></i></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

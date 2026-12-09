@@ -4,15 +4,19 @@
   "@id": "https://satpudacore.in/#organization",
   "name": "Satpuda Core Private Limited",
   "legalName": "Satpuda Core Private Limited",
+  "alternateName": "Satpuda Core",
   "url": "https://satpudacore.in",
-  "logo": "https://satpudacore.in/assets/logo_icon_square.png",
-  "sameAs": [
-    "https://www.linkedin.com/company/satpuda-core-private-limited",
-    "https://www.facebook.com/share/p/1EpFPd357n/",
-    "https://www.instagram.com/satpudacoreprivatelimited/",
-    "https://www.youtube.com/@satpudacoreprivatelimited"
-  ],
+  "logo": "https://satpudacore.in/assets/logo_icon.png",
+  "image": "https://satpudacore.in/assets/logo_icon.png",
+  "description": "Satpuda Core Private Limited builds custom websites, Android applications, iOS and Mac applications, Windows desktop software, and other technology products for businesses. We also provide SaaS products: SatpudaCore Medical Management for medical stores and pharmacies at Rs 12999 one-time, Satpuda Core Health hospital management software for hospitals, nursing homes and clinics on six monthly plans from Rs 399 to Rs 4499 before GST with Windows and Android apps for receptionists and doctors on tablets and phones, and more SaaS including hotel management coming soon.",
+  "slogan": "Billing | Management | Simplified",
   "foundingDate": "2026-07-28",
+  "telephone": "+91-93254-85954",
+  "email": "satpudacoreprivatelimited@gmail.com",
+  "areaServed": {
+    "@type": "Country",
+    "name": "India"
+  },
   "identifier": {
     "@type": "PropertyValue",
     "propertyID": "CIN",
@@ -26,12 +30,44 @@
     "postalCode": "443402",
     "addressCountry": "IN"
   },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+91-93254-85954",
-    "contactType": "customer service",
-    "email": "satpudacoreprivatelimited@gmail.com",
-    "areaServed": "IN",
-    "availableLanguage": ["English", "Hindi", "Marathi"]
-  }
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+91-93254-85954",
+      "contactType": "customer service",
+      "email": "satpudacoreprivatelimited@gmail.com",
+      "areaServed": "IN",
+      "availableLanguage": [
+        "English",
+        "Hindi",
+        "Marathi"
+      ]
+    },
+    {
+      "@type": "ContactPoint",
+      "telephone": "+91-70588-74807",
+      "contactType": "sales",
+      "email": "satpudacoreprivatelimited@gmail.com",
+      "areaServed": "IN",
+      "availableLanguage": [
+        "English",
+        "Hindi",
+        "Marathi"
+      ]
+    }
+  ],
+  "knowsAbout": [
+    "Custom website development",
+    "Android application development",
+    "iOS application development",
+    "Mac application development",
+    "Desktop software development",
+    "SatpudaCore Medical Management",
+    "Medical store management SaaS",
+    "SatpudaCore Hospital Management",
+    "Hospital management SaaS",
+    "Hotel management SaaS",
+    "Business management SaaS",
+    "Custom software development"
+  ]
 }

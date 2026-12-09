@@ -2,123 +2,145 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["Organization", "Corporation"],
+      "@type": "Organization",
       "@id": "https://satpudacore.in/#organization",
-      "name": "Satpuda Core",
+      "name": "Satpuda Core Private Limited",
       "legalName": "Satpuda Core Private Limited",
-      "alternateName": ["SatpudaCore", "Satpuda Core Pvt Ltd", "Satpuda Core Private Ltd"],
+      "alternateName": "Satpuda Core",
       "url": "https://satpudacore.in",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://satpudacore.in/#logo",
-        "url": "https://satpudacore.in/assets/logo_icon_square.png",
-        "caption": "Satpuda Core Private Limited logo"
-      },
-      "image": "https://satpudacore.in/assets/logo_dark.png",
-      "description": "Satpuda Core Private Limited (CIN U62013ME2026PTC475941) is an Indian software development company incorporated on 28 July 2026 under the Companies Act, 2013. It builds medical management software, hospital management software, websites, Android applications, desktop software, iOS and Mac applications, and custom SaaS. Billing | Management | Simplified.",
+      "logo": "https://satpudacore.in/assets/logo_icon.png",
+      "image": "https://satpudacore.in/assets/logo_icon.png",
+      "description": "Satpuda Core Private Limited builds custom websites, Android applications, iOS and Mac applications, Windows desktop software, and other technology products for businesses. We also provide SaaS products: SatpudaCore Medical Management for medical stores and pharmacies at Rs 12999 one-time, Satpuda Core Health hospital management software for hospitals, nursing homes and clinics on six monthly plans from Rs 399 to Rs 4499 before GST with Windows and Android apps for receptionists and doctors on tablets and phones, and more SaaS including hotel management coming soon.",
       "slogan": "Billing | Management | Simplified",
       "foundingDate": "2026-07-28",
+      "telephone": "+91-93254-85954",
       "email": "satpudacoreprivatelimited@gmail.com",
-      "telephone": ["+91-93254-85954", "+91-70588-74807"],
-      "sameAs": [
-        "https://www.linkedin.com/company/satpuda-core-private-limited",
-        "https://www.facebook.com/share/p/1EpFPd357n/",
-        "https://www.instagram.com/satpudacoreprivatelimited/",
-        "https://www.youtube.com/@satpudacoreprivatelimited"
-      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
       "identifier": {
         "@type": "PropertyValue",
-        "@id": "https://satpudacore.in/#cin",
         "propertyID": "CIN",
-        "name": "Corporate Identity Number",
-        "value": "U62013ME2026PTC475941",
-        "description": "Corporate Identity Number of Satpuda Core Private Limited"
+        "value": "U62013ME2026PTC475941"
       },
       "address": {
         "@type": "PostalAddress",
-        "@id": "https://satpudacore.in/#registered-address",
-        "streetAddress": "783 Jalgaon Jamod, Wadshingi, Jalgaon",
-        "addressLocality": "Buldhana",
+        "streetAddress": "783 Jalgaon Jamod, Wadshingi",
+        "addressLocality": "Jalgaon",
         "addressRegion": "Maharashtra",
         "postalCode": "443402",
         "addressCountry": "IN"
       },
-      "areaServed": { "@type": "Country", "name": "India" },
       "contactPoint": [
         {
           "@type": "ContactPoint",
-          "@id": "https://satpudacore.in/#contact-sales",
           "telephone": "+91-93254-85954",
+          "contactType": "customer service",
           "email": "satpudacoreprivatelimited@gmail.com",
-          "contactType": "sales",
           "areaServed": "IN",
-          "availableLanguage": ["English", "Hindi", "Marathi"]
+          "availableLanguage": [
+            "English",
+            "Hindi",
+            "Marathi"
+          ]
         },
         {
           "@type": "ContactPoint",
-          "@id": "https://satpudacore.in/#contact-support",
           "telephone": "+91-70588-74807",
+          "contactType": "sales",
           "email": "satpudacoreprivatelimited@gmail.com",
-          "contactType": "customer support",
           "areaServed": "IN",
-          "availableLanguage": ["English", "Hindi", "Marathi"]
+          "availableLanguage": [
+            "English",
+            "Hindi",
+            "Marathi"
+          ]
         }
       ],
-      "brand": {
-        "@type": "Brand",
-        "@id": "https://satpudacore.in/#brand-satpudacore",
-        "name": "SatpudaCore",
-        "description": "Product brand of Satpuda Core Private Limited for medical and hospital management software"
-      },
       "knowsAbout": [
-        "Software Development",
-        "Website Development",
-        "Android Application Development",
-        "iOS Application Development",
-        "Mac Software Development",
-        "Desktop Software Development",
-        "Medical Store Billing Software",
-        "Hospital Management Software",
-        "SaaS",
-        "Custom Software Development"
+        "Custom website development",
+        "Android application development",
+        "iOS application development",
+        "Mac application development",
+        "Desktop software development",
+        "SatpudaCore Medical Management",
+        "Medical store management SaaS",
+        "SatpudaCore Hospital Management",
+        "Hospital management SaaS",
+        "Hotel management SaaS",
+        "Business management SaaS",
+        "Custom software development"
       ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://satpudacore.in/#website",
+      "url": "https://satpudacore.in",
+      "name": "Satpuda Core Private Limited",
+      "alternateName": "Satpuda Core",
+      "description": "Official website of Satpuda Core Private Limited — custom websites, Android, iOS, Mac and desktop software development, SatpudaCore Medical Management, Satpuda Core Health hospital management software, and upcoming SaaS products. Billing | Management | Simplified.",
+      "inLanguage": [
+        "en-IN",
+        "hi-IN",
+        "mr-IN"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
+      "copyrightHolder": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      }
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://satpudacore.in/products.html#medical-pc",
       "name": "SatpudaCore Medical Management - Offline PC",
-      "alternateName": "SatpudaCore Medical Management PC",
       "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "Medical Store Billing Software",
+      "applicationSubCategory": "Medical Management Software",
       "operatingSystem": "Windows",
-      "description": "Offline medical store and pharmacy billing, inventory, and reporting software from Satpuda Core Private Limited (CIN U62013ME2026PTC475941). First-time licence Rs 8,000. Annual maintenance (AMC) Rs 1,000 per year.",
-      "url": "https://satpudacore.in/products.html#medical-pc",
-      "image": "https://satpudacore.in/assets/logo_dark.png",
-      "brand": { "@id": "https://satpudacore.in/#brand-satpudacore" },
-      "provider": { "@id": "https://satpudacore.in/#organization" },
-      "publisher": { "@id": "https://satpudacore.in/#organization" },
-      "creator": { "@id": "https://satpudacore.in/#organization" },
-      "copyrightHolder": { "@id": "https://satpudacore.in/#organization" },
+      "url": "https://satpudacore.in/products.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
+      "description": "SatpudaCore Medical Management is offline medical store and pharmacy billing and management SaaS for Windows from Satpuda Core Private Limited. First-time licence Rs 8000. AMC Rs 1000 per year.",
       "offers": [
         {
           "@type": "Offer",
-          "@id": "https://satpudacore.in/products.html#offer-medical-pc",
           "name": "First-time PC licence",
           "price": "8000",
           "priceCurrency": "INR",
           "availability": "https://schema.org/InStock",
-          "url": "https://satpudacore.in/products.html#medical-pc",
-          "seller": { "@id": "https://satpudacore.in/#organization" }
+          "url": "https://satpudacore.in/products.html",
+          "seller": {
+            "@type": "Organization",
+            "name": "Satpuda Core Private Limited",
+            "url": "https://satpudacore.in"
+          }
         },
         {
           "@type": "Offer",
-          "@id": "https://satpudacore.in/products.html#offer-medical-amc",
           "name": "Annual Maintenance Contract (AMC)",
           "price": "1000",
           "priceCurrency": "INR",
-          "description": "AMC Rs 1,000 per year for SatpudaCore Medical Management",
           "availability": "https://schema.org/InStock",
-          "seller": { "@id": "https://satpudacore.in/#organization" }
+          "url": "https://satpudacore.in/products.html",
+          "seller": {
+            "@type": "Organization",
+            "name": "Satpuda Core Private Limited",
+            "url": "https://satpudacore.in"
+          }
         }
       ]
     },
@@ -127,138 +149,489 @@
       "@id": "https://satpudacore.in/products.html#medical-pc-android",
       "name": "SatpudaCore Medical Management - PC + Android",
       "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Medical Management Software",
       "operatingSystem": "Windows, Android",
-      "description": "Medical management software with PC and Android from Satpuda Core Private Limited (CIN U62013ME2026PTC475941). First-time payment Rs 10,000. AMC Rs 1,000 per year.",
-      "url": "https://satpudacore.in/products.html#medical-pc-android",
-      "image": "https://satpudacore.in/assets/logo_dark.png",
-      "brand": { "@id": "https://satpudacore.in/#brand-satpudacore" },
-      "provider": { "@id": "https://satpudacore.in/#organization" },
-      "publisher": { "@id": "https://satpudacore.in/#organization" },
-      "creator": { "@id": "https://satpudacore.in/#organization" },
-      "copyrightHolder": { "@id": "https://satpudacore.in/#organization" },
+      "url": "https://satpudacore.in/products.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
+      "description": "SatpudaCore Medical Management with PC and Android is medical store and pharmacy management SaaS from Satpuda Core Private Limited. First-time payment Rs 10000. AMC Rs 1000 per year.",
       "offers": [
         {
           "@type": "Offer",
-          "@id": "https://satpudacore.in/products.html#offer-medical-pc-android",
           "name": "First-time PC + Android licence",
           "price": "10000",
           "priceCurrency": "INR",
           "availability": "https://schema.org/InStock",
-          "url": "https://satpudacore.in/products.html#medical-pc-android",
-          "seller": { "@id": "https://satpudacore.in/#organization" }
+          "url": "https://satpudacore.in/products.html",
+          "seller": {
+            "@type": "Organization",
+            "name": "Satpuda Core Private Limited",
+            "url": "https://satpudacore.in"
+          }
         },
         {
           "@type": "Offer",
-          "@id": "https://satpudacore.in/products.html#offer-medical-pc-android-amc",
           "name": "Annual Maintenance Contract (AMC)",
           "price": "1000",
           "priceCurrency": "INR",
           "availability": "https://schema.org/InStock",
-          "seller": { "@id": "https://satpudacore.in/#organization" }
+          "url": "https://satpudacore.in/products.html",
+          "seller": {
+            "@type": "Organization",
+            "name": "Satpuda Core Private Limited",
+            "url": "https://satpudacore.in"
+          }
         }
       ]
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://satpudacore.in/products.html#hospital",
-      "name": "SatpudaCore Hospital Management for Small Hospitals",
-      "applicationCategory": "HealthApplication",
-      "operatingSystem": "Windows",
-      "description": "Hospital management software for small hospitals by Satpuda Core Private Limited (CIN U62013ME2026PTC475941). First-time payment Rs 15,000.",
-      "url": "https://satpudacore.in/products.html#hospital",
-      "image": "https://satpudacore.in/assets/logo_dark.png",
-      "brand": { "@id": "https://satpudacore.in/#brand-satpudacore" },
-      "provider": { "@id": "https://satpudacore.in/#organization" },
-      "publisher": { "@id": "https://satpudacore.in/#organization" },
-      "creator": { "@id": "https://satpudacore.in/#organization" },
-      "copyrightHolder": { "@id": "https://satpudacore.in/#organization" },
+      "name": "Satpuda Core Health - Hospital Management Software",
+      "alternateName": "SatpudaCore Hospital Management",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Hospital Management Software",
+      "operatingSystem": "Windows, Android",
+      "url": "https://satpudacore.in/health.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
+      "description": "Satpuda Core Health is hospital management software for Indian hospitals, nursing homes and clinics, with Windows and Android apps for receptionists and doctors on tablets and phones. It is sold on six monthly plans, prices before 18% GST: Clinic Rs 399 per month, Day-care centre Rs 599, Clinic Plus Rs 749, Hospital (up to 20 beds, with operation theatre) Rs 1499, Hospital Plus (20 to 50 beds) Rs 2499, and Multi-specialty (50 to 150 beds, every module) Rs 4499. Paying for a year costs ten months, so two months are free. A one-time setup fee of Rs 1999 to Rs 19999 applies depending on the plan. Modules not in a plan can be added on their own from Rs 75 per month. Extra beds cost Rs 75 per month for every 10 beds and extra file storage Rs 149 per month for every 10 GB. ABDM (ABHA) is free on every plan.",
+      "featureList": [
+        "Core: patient registration (UHID), staff and doctor logins, fee list, bills, receipts, certificates, cash closing, reports",
+        "OPD: appointments, token queue, TV token display, vitals, consultation, prescription, follow-up",
+        "ABDM (ABHA): create and verify ABHA, Scan and Share QR, link and request records (M1-M3)",
+        "Laboratory: test list with normal ranges, orders, sample labels, results, doctor approval, reports",
+        "IPD and wards: bed board, admission, case paper, medicine round, automatic charges, discharge",
+        "Operation theatre: booking, pre-op checklist, anaesthesia record, operation notes, implants",
+        "Obstetrics: pregnancy register, ANC visits, partograph, delivery, postnatal care",
+        "Radiology and imaging: X-ray, sonography, CT and ECG orders, report templates, sign-off",
+        "Insurance, TPA and schemes: MJPJAY, PM-JAY and CGHS packages, pre-authorisation, claims",
+        "Casualty and emergency: triage, unknown patients, MLC register, police intimation",
+        "Newborn and NICU, day-care sessions, vaccination, hospital stock, charity and IPF",
+        "Online OPD booking, SMS and WhatsApp reminders, medical store link, voice assistant",
+        "Works without internet and syncs by itself, nightly backup, Windows and Android apps"
+      ],
       "offers": {
-        "@type": "Offer",
-        "@id": "https://satpudacore.in/products.html#offer-hospital",
-        "name": "Small hospital management licence",
-        "price": "15000",
+        "@type": "AggregateOffer",
         "priceCurrency": "INR",
+        "lowPrice": "399",
+        "highPrice": "4499",
+        "offerCount": 6,
         "availability": "https://schema.org/InStock",
-        "url": "https://satpudacore.in/products.html#hospital",
-        "seller": { "@id": "https://satpudacore.in/#organization" }
+        "url": "https://satpudacore.in/health.html#pricing",
+        "seller": {
+          "@type": "Organization",
+          "name": "Satpuda Core Private Limited",
+          "url": "https://satpudacore.in"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Clinic",
+            "description": "Single-doctor OPD clinic. No beds, 2 GB file storage. Rs 3990 per year. One-time setup Rs 1999.",
+            "priceCurrency": "INR",
+            "price": "399",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "399",
+              "priceCurrency": "INR",
+              "unitText": "MONTH",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "valueAddedTaxIncluded": false
+            },
+            "availability": "https://schema.org/InStock",
+            "url": "https://satpudacore.in/health.html#pricing",
+            "seller": {
+              "@type": "Organization",
+              "name": "Satpuda Core Private Limited",
+              "url": "https://satpudacore.in"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Day-care centre",
+            "description": "Dialysis, physiotherapy or chemotherapy centre. 10 beds, 5 GB file storage. Rs 5990 per year. One-time setup Rs 2999.",
+            "priceCurrency": "INR",
+            "price": "599",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "599",
+              "priceCurrency": "INR",
+              "unitText": "MONTH",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "valueAddedTaxIncluded": false
+            },
+            "availability": "https://schema.org/InStock",
+            "url": "https://satpudacore.in/health.html#pricing",
+            "seller": {
+              "@type": "Organization",
+              "name": "Satpuda Core Private Limited",
+              "url": "https://satpudacore.in"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Clinic Plus",
+            "description": "Polyclinic with several doctors and a laboratory. No beds, 5 GB file storage. Rs 7490 per year. One-time setup Rs 2999.",
+            "priceCurrency": "INR",
+            "price": "749",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "749",
+              "priceCurrency": "INR",
+              "unitText": "MONTH",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "valueAddedTaxIncluded": false
+            },
+            "availability": "https://schema.org/InStock",
+            "url": "https://satpudacore.in/health.html#pricing",
+            "seller": {
+              "@type": "Organization",
+              "name": "Satpuda Core Private Limited",
+              "url": "https://satpudacore.in"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Hospital",
+            "description": "Up to 20 beds, with operation theatre, IPD, obstetrics and scheme claims. 15 GB file storage. Rs 14990 per year. One-time setup Rs 4999.",
+            "priceCurrency": "INR",
+            "price": "1499",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "1499",
+              "priceCurrency": "INR",
+              "unitText": "MONTH",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "valueAddedTaxIncluded": false
+            },
+            "availability": "https://schema.org/InStock",
+            "url": "https://satpudacore.in/health.html#pricing",
+            "seller": {
+              "@type": "Organization",
+              "name": "Satpuda Core Private Limited",
+              "url": "https://satpudacore.in"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Hospital Plus",
+            "description": "20 to 50 beds with radiology, casualty, newborn and charity modules. 30 GB file storage. Rs 24990 per year. One-time setup Rs 9999.",
+            "priceCurrency": "INR",
+            "price": "2499",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "2499",
+              "priceCurrency": "INR",
+              "unitText": "MONTH",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "valueAddedTaxIncluded": false
+            },
+            "availability": "https://schema.org/InStock",
+            "url": "https://satpudacore.in/health.html#pricing",
+            "seller": {
+              "@type": "Organization",
+              "name": "Satpuda Core Private Limited",
+              "url": "https://satpudacore.in"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Multi-specialty",
+            "description": "50 to 150 beds with every module including online booking and the voice assistant. 60 GB file storage. Rs 44990 per year. One-time setup Rs 19999.",
+            "priceCurrency": "INR",
+            "price": "4499",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "4499",
+              "priceCurrency": "INR",
+              "unitText": "MONTH",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "valueAddedTaxIncluded": false
+            },
+            "availability": "https://schema.org/InStock",
+            "url": "https://satpudacore.in/health.html#pricing",
+            "seller": {
+              "@type": "Organization",
+              "name": "Satpuda Core Private Limited",
+              "url": "https://satpudacore.in"
+            }
+          }
+        ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://satpudacore.in/products.html#medical-management",
+      "name": "SatpudaCore Medical Management Software",
+      "serviceType": "Medical Store Management Software",
+      "provider": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
+      "areaServed": "IN",
+      "url": "https://satpudacore.in/products.html",
+      "description": "SatpudaCore Medical Management SaaS for medical stores and pharmacies. PC Rs 8000 first-time, PC+Android Rs 10000 first-time, AMC Rs 1000 per year."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://satpudacore.in/products.html#hospital-management",
+      "name": "Satpuda Core Health - Hospital Management Software",
+      "serviceType": "Hospital Management Software",
+      "provider": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
+      "areaServed": "IN",
+      "url": "https://satpudacore.in/health.html",
+      "description": "Satpuda Core Health is hospital management software for Indian hospitals, nursing homes and clinics, with Windows and Android apps for receptionists and doctors on tablets and phones. It is sold on six monthly plans, prices before 18% GST: Clinic Rs 399 per month, Day-care centre Rs 599, Clinic Plus Rs 749, Hospital (up to 20 beds, with operation theatre) Rs 1499, Hospital Plus (20 to 50 beds) Rs 2499, and Multi-specialty (50 to 150 beds, every module) Rs 4499. Paying for a year costs ten months, so two months are free. A one-time setup fee of Rs 1999 to Rs 19999 applies depending on the plan. Modules not in a plan can be added on their own from Rs 75 per month. Extra beds cost Rs 75 per month for every 10 beds and extra file storage Rs 149 per month for every 10 GB. ABDM (ABHA) is free on every plan."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://satpudacore.in/products.html#hotel-management",
+      "name": "SatpudaCore Hotel Management SaaS",
+      "serviceType": "Hotel Management SaaS",
+      "provider": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
+      "areaServed": "IN",
+      "url": "https://satpudacore.in/products.html",
+      "description": "Hotel management SaaS from Satpuda Core Private Limited. Coming soon."
     },
     {
       "@type": "Service",
       "@id": "https://satpudacore.in/services.html#websites",
       "name": "Website Development",
       "serviceType": "Website Development",
-      "category": "Software Development",
-      "description": "Custom website development by Satpuda Core Private Limited (CIN U62013ME2026PTC475941). Projects from Rs 6,000 to Rs 1,00,000.",
-      "provider": { "@id": "https://satpudacore.in/#organization" },
+      "provider": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
       "areaServed": "IN",
+      "url": "https://satpudacore.in/services.html",
+      "description": "Custom website development by Satpuda Core Private Limited. Rs 6000 to Rs 100000.",
       "offers": {
         "@type": "AggregateOffer",
-        "@id": "https://satpudacore.in/services.html#offer-websites",
+        "priceCurrency": "INR",
         "lowPrice": "6000",
         "highPrice": "100000",
-        "priceCurrency": "INR",
-        "availability": "https://schema.org/InStock",
-        "url": "https://satpudacore.in/services.html#websites",
-        "seller": { "@id": "https://satpudacore.in/#organization" }
+        "offerCount": "1",
+        "url": "https://satpudacore.in/services.html",
+        "seller": {
+          "@type": "Organization",
+          "name": "Satpuda Core Private Limited",
+          "url": "https://satpudacore.in"
+        }
       }
     },
     {
       "@type": "Service",
       "@id": "https://satpudacore.in/services.html#android",
       "name": "Android Application Development",
-      "serviceType": "Mobile App Development",
-      "category": "Software Development",
-      "description": "Custom Android application development by Satpuda Core Private Limited (CIN U62013ME2026PTC475941). Projects from Rs 40,000 to Rs 5,00,000.",
-      "provider": { "@id": "https://satpudacore.in/#organization" },
+      "serviceType": "Android Application Development",
+      "provider": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
       "areaServed": "IN",
+      "url": "https://satpudacore.in/services.html",
+      "description": "Custom Android application development by Satpuda Core Private Limited. Rs 40000 to Rs 500000.",
       "offers": {
         "@type": "AggregateOffer",
-        "@id": "https://satpudacore.in/services.html#offer-android",
+        "priceCurrency": "INR",
         "lowPrice": "40000",
         "highPrice": "500000",
-        "priceCurrency": "INR",
-        "url": "https://satpudacore.in/services.html#android",
-        "seller": { "@id": "https://satpudacore.in/#organization" }
+        "offerCount": "1",
+        "url": "https://satpudacore.in/services.html",
+        "seller": {
+          "@type": "Organization",
+          "name": "Satpuda Core Private Limited",
+          "url": "https://satpudacore.in"
+        }
       }
     },
     {
       "@type": "Service",
       "@id": "https://satpudacore.in/services.html#desktop",
       "name": "Desktop Application Development",
-      "serviceType": "Desktop Software Development",
-      "category": "Software Development",
-      "description": "Custom Windows desktop software by Satpuda Core Private Limited (CIN U62013ME2026PTC475941). Typically Rs 40,000 to Rs 5,00,000.",
-      "provider": { "@id": "https://satpudacore.in/#organization" },
+      "serviceType": "Desktop Application Development",
+      "provider": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
       "areaServed": "IN",
+      "url": "https://satpudacore.in/services.html",
+      "description": "Custom Windows desktop software development by Satpuda Core Private Limited. Rs 40000 to Rs 500000.",
       "offers": {
         "@type": "AggregateOffer",
-        "@id": "https://satpudacore.in/services.html#offer-desktop",
+        "priceCurrency": "INR",
         "lowPrice": "40000",
         "highPrice": "500000",
-        "priceCurrency": "INR",
-        "url": "https://satpudacore.in/services.html#desktop",
-        "seller": { "@id": "https://satpudacore.in/#organization" }
+        "offerCount": "1",
+        "url": "https://satpudacore.in/services.html",
+        "seller": {
+          "@type": "Organization",
+          "name": "Satpuda Core Private Limited",
+          "url": "https://satpudacore.in"
+        }
       }
     },
     {
       "@type": "Service",
       "@id": "https://satpudacore.in/services.html#ios-mac",
       "name": "iOS and Mac Application Development",
-      "serviceType": "Apple Software Development",
-      "category": "Software Development",
-      "description": "Custom iOS and Mac software by Satpuda Core Private Limited (CIN U62013ME2026PTC475941). Typically Rs 40,000 to Rs 5,00,000.",
-      "provider": { "@id": "https://satpudacore.in/#organization" },
+      "serviceType": "iOS and Mac Application Development",
+      "provider": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
       "areaServed": "IN",
+      "url": "https://satpudacore.in/services.html",
+      "description": "Custom iOS and Mac application development by Satpuda Core Private Limited. Rs 40000 to Rs 500000.",
       "offers": {
         "@type": "AggregateOffer",
-        "@id": "https://satpudacore.in/services.html#offer-ios-mac",
+        "priceCurrency": "INR",
         "lowPrice": "40000",
         "highPrice": "500000",
-        "priceCurrency": "INR",
-        "url": "https://satpudacore.in/services.html#ios-mac",
-        "seller": { "@id": "https://satpudacore.in/#organization" }
+        "offerCount": "1",
+        "url": "https://satpudacore.in/services.html",
+        "seller": {
+          "@type": "Organization",
+          "name": "Satpuda Core Private Limited",
+          "url": "https://satpudacore.in"
+        }
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://satpudacore.in/services.html#billing-management",
+      "name": "Billing and Management Software Solutions",
+      "serviceType": "Billing and Management Software Solutions",
+      "provider": {
+        "@type": "Organization",
+        "name": "Satpuda Core Private Limited",
+        "url": "https://satpudacore.in"
+      },
+      "areaServed": "IN",
+      "url": "https://satpudacore.in/services.html",
+      "description": "Custom billing and business management software solutions for small and medium businesses."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://satpudacore.in/#faq",
+      "url": "https://satpudacore.in",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Satpuda Core a legal Private Limited company?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Satpuda Core Private Limited is registered under the Companies Act, 2013 with CIN U62013ME2026PTC475941. Incorporated on 28 July 2026. Registered office: 783 Jalgaon Jamod, Wadshingi, Jalgaon, Buldhana - 443402, Maharashtra, India."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Satpuda Core Private Limited do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Satpuda Core Private Limited builds custom websites, Android applications, iOS and Mac applications, Windows desktop software, and other technology products for businesses. We also provide and update SaaS products: SatpudaCore Medical Management for medical stores and pharmacies (offline PC Rs 8000 or PC+Android Rs 10000 first-time, AMC Rs 1000 per year), Satpuda Core Health hospital management software for hospitals, nursing homes and clinics (six monthly plans from Rs 399 to Rs 4499 per month before GST) with Windows and Android apps for receptionists and doctors on tablets and phones, and hotel management SaaS plus other SaaS products coming soon. Custom websites: Rs 6000 to Rs 100000. Custom Android, desktop, iOS and Mac apps: Rs 40000 to Rs 500000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is SatpudaCore Medical Management?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SatpudaCore Medical Management is medical store and pharmacy billing and management SaaS from Satpuda Core Private Limited. Offline PC: Rs 8000 first-time. PC + Android: Rs 10000 first-time. AMC: Rs 1000 per year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Satpuda Core Health?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Satpuda Core Health is hospital management software for Indian hospitals, nursing homes and clinics from Satpuda Core Private Limited. It covers OPD, IPD, laboratory, operation theatre, obstetrics, radiology, casualty, ABDM (ABHA) and MJPJAY, PM-JAY and CGHS scheme claims, with Windows and Android apps for receptionists and doctors on tablets and phones. Satpuda Core Health hospital management software is sold on six monthly plans, prices before 18% GST: Clinic Rs 399, Day-care centre Rs 599, Clinic Plus Rs 749, Hospital Rs 1499, Hospital Plus Rs 2499 and Multi-specialty Rs 4499 per month. Paying for a year costs ten months, so two are free, and a one-time setup fee of Rs 1999 to Rs 19999 applies depending on the plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What SaaS products are coming soon from Satpuda Core?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Satpuda Core Private Limited is developing SatpudaCore Hotel Management SaaS and additional SaaS products for businesses. Contact satpudacoreprivatelimited@gmail.com for updates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are all Satpuda Core service and SaaS prices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SatpudaCore Medical Management PC: Rs 8000 first-time. PC + Android: Rs 10000 first-time. AMC: Rs 1000 per year. Satpuda Core Health hospital management software: six monthly plans, Clinic Rs 399, Day-care centre Rs 599, Clinic Plus Rs 749, Hospital Rs 1499, Hospital Plus Rs 2499, Multi-specialty Rs 4499 per month before GST, plus a one-time setup of Rs 1999 to Rs 19999. Custom websites: Rs 6000 to Rs 100000. Custom Android, desktop, iOS and Mac applications: Rs 40000 to Rs 500000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the price of SatpudaCore Medical Management software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PC first-time payment is Rs 8000. PC + Android first-time payment is Rs 10000. Annual maintenance (AMC) is Rs 1000 per year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does Satpuda Core Health hospital management software cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Satpuda Core Health hospital management software is sold on six monthly plans, prices before 18% GST: Clinic Rs 399, Day-care centre Rs 599, Clinic Plus Rs 749, Hospital Rs 1499, Hospital Plus Rs 2499 and Multi-specialty Rs 4499 per month. Paying for a year costs ten months, so two are free, and a one-time setup fee of Rs 1999 to Rs 19999 applies depending on the plan. A module that is not in your plan can be added on its own from Rs 75 per month. Extra beds are Rs 75 per month for every 10 beds and extra file storage Rs 149 per month for every 10 GB. ABDM (ABHA) is free on every plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are website and app development prices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Custom website development ranges from Rs 6000 to Rs 100000. Custom Android, desktop, iOS and Mac application development typically ranges from Rs 40000 to Rs 500000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I contact Satpuda Core Private Limited?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email satpudacoreprivatelimited@gmail.com or call +91-93254 85954 / +91-70588 74807. Website: https://satpudacore.in"
+          }
+        }
+      ]
     }
   ]
 }

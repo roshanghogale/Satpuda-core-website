@@ -37,15 +37,60 @@ COMPANY_DESCRIPTION = (
     "Satpuda Core Private Limited builds custom websites, Android applications, iOS and Mac "
     "applications, Windows desktop software, and other technology products for businesses. "
     "We also provide SaaS products: SatpudaCore Medical Management for medical stores and "
-    "pharmacies, SatpudaCore Hospital Management SaaS for small hospitals with Android apps "
-    "for receptionists and doctors on tablets and phones, and more SaaS including hotel "
-    "management coming soon."
+    "pharmacies at Rs 12999 one-time, Satpuda Core Health hospital management software for "
+    "hospitals, nursing homes and clinics on six monthly plans from Rs 399 to Rs 4499 before "
+    "GST with Windows and Android apps for receptionists and doctors on tablets and phones, "
+    "and more SaaS including hotel management coming soon."
 )
 
 WEBSITE_DESCRIPTION = (
     "Official website of Satpuda Core Private Limited — custom websites, Android, iOS, Mac "
-    "and desktop software development, SatpudaCore Medical Management, SatpudaCore Hospital "
-    "Management SaaS, and upcoming SaaS products. Billing | Management | Simplified."
+    "and desktop software development, SatpudaCore Medical Management, Satpuda Core Health "
+    "hospital management software, and upcoming SaaS products. Billing | Management | Simplified."
+)
+
+HEALTH_PLANS = [
+    ("Clinic", "399", "Single-doctor OPD clinic. No beds, 2 GB file storage. "
+     "Rs 3990 per year. One-time setup Rs 1999."),
+    ("Day-care centre", "599", "Dialysis, physiotherapy or chemotherapy centre. 10 beds, 5 GB "
+     "file storage. Rs 5990 per year. One-time setup Rs 2999."),
+    ("Clinic Plus", "749", "Polyclinic with several doctors and a laboratory. No beds, 5 GB file "
+     "storage. Rs 7490 per year. One-time setup Rs 2999."),
+    ("Hospital", "1499", "Up to 20 beds, with operation theatre, IPD, obstetrics and scheme "
+     "claims. 15 GB file storage. Rs 14990 per year. One-time setup Rs 4999."),
+    ("Hospital Plus", "2499", "20 to 50 beds with radiology, casualty, newborn and charity "
+     "modules. 30 GB file storage. Rs 24990 per year. One-time setup Rs 9999."),
+    ("Multi-specialty", "4499", "50 to 150 beds with every module including online booking and "
+     "the voice assistant. 60 GB file storage. Rs 44990 per year. One-time setup Rs 19999."),
+]
+
+HEALTH_MODULES = [
+    "Core: patient registration (UHID), staff and doctor logins, fee list, bills, receipts, "
+    "certificates, cash closing, reports",
+    "OPD: appointments, token queue, TV token display, vitals, consultation, prescription, follow-up",
+    "ABDM (ABHA): create and verify ABHA, Scan and Share QR, link and request records (M1-M3)",
+    "Laboratory: test list with normal ranges, orders, sample labels, results, doctor approval, reports",
+    "IPD and wards: bed board, admission, case paper, medicine round, automatic charges, discharge",
+    "Operation theatre: booking, pre-op checklist, anaesthesia record, operation notes, implants",
+    "Obstetrics: pregnancy register, ANC visits, partograph, delivery, postnatal care",
+    "Radiology and imaging: X-ray, sonography, CT and ECG orders, report templates, sign-off",
+    "Insurance, TPA and schemes: MJPJAY, PM-JAY and CGHS packages, pre-authorisation, claims",
+    "Casualty and emergency: triage, unknown patients, MLC register, police intimation",
+    "Newborn and NICU, day-care sessions, vaccination, hospital stock, charity and IPF",
+    "Online OPD booking, SMS and WhatsApp reminders, medical store link, voice assistant",
+    "Works without internet and syncs by itself, nightly backup, Windows and Android apps",
+]
+
+HOSPITAL_DESCRIPTION = (
+    "Satpuda Core Health is hospital management software for Indian hospitals, nursing homes and "
+    "clinics, with Windows and Android apps for receptionists and doctors on tablets and phones. It "
+    "is sold on six monthly plans, prices before 18% GST: Clinic Rs 399 per month, Day-care centre Rs "
+    "599, Clinic Plus Rs 749, Hospital (up to 20 beds, with operation theatre) Rs 1499, Hospital Plus "
+    "(20 to 50 beds) Rs 2499, and Multi-specialty (50 to 150 beds, every module) Rs 4499. Paying for "
+    "a year costs ten months, so two months are free. A one-time setup fee of Rs 1999 to Rs 19999 "
+    "applies depending on the plan. Modules not in a plan can be added on their own from Rs 75 per "
+    "month. Extra beds cost Rs 75 per month for every 10 beds and extra file storage Rs 149 per month "
+    "for every 10 GB. ABDM (ABHA) is free on every plan."
 )
 
 ORGANIZATION = {
@@ -190,21 +235,47 @@ APPS = [
     {
         "@type": "SoftwareApplication",
         "@id": f"{SITE}/products.html#hospital",
-        "name": "SatpudaCore Hospital Management for Small Hospitals",
+        "name": "Satpuda Core Health - Hospital Management Software",
+        "alternateName": "SatpudaCore Hospital Management",
         "applicationCategory": "BusinessApplication",
-        "applicationSubCategory": "Hospital Management SaaS",
+        "applicationSubCategory": "Hospital Management Software",
         "operatingSystem": "Windows, Android",
-        "url": f"{SITE}/products.html",
+        "url": f"{SITE}/health.html",
         "publisher": dict(ORG_REF),
         "author": dict(ORG_REF),
-        "description": "SatpudaCore Hospital Management is hospital management SaaS for small hospitals from Satpuda Core Private Limited, with Android apps for receptionists and doctors to run on tablets and Android phones. First-time payment Rs 15000.",
+        "description": HOSPITAL_DESCRIPTION,
+        "featureList": HEALTH_MODULES,
         "offers": {
-            "@type": "Offer",
-            "price": "15000",
+            "@type": "AggregateOffer",
             "priceCurrency": "INR",
+            "lowPrice": "399",
+            "highPrice": "4499",
+            "offerCount": 6,
             "availability": "https://schema.org/InStock",
-            "url": f"{SITE}/products.html",
+            "url": f"{SITE}/health.html#pricing",
             "seller": dict(ORG_REF),
+            "offers": [
+                {
+                    "@type": "Offer",
+                    "name": name,
+                    "description": desc,
+                    "priceCurrency": "INR",
+                    "price": price,
+                    "priceSpecification": {
+                        "@type": "UnitPriceSpecification",
+                        "price": price,
+                        "priceCurrency": "INR",
+                        "unitText": "MONTH",
+                        "billingDuration": 1,
+                        "billingIncrement": 1,
+                        "valueAddedTaxIncluded": False,
+                    },
+                    "availability": "https://schema.org/InStock",
+                    "url": f"{SITE}/health.html#pricing",
+                    "seller": dict(ORG_REF),
+                }
+                for name, price, desc in HEALTH_PLANS
+            ],
         },
     },
 ]
@@ -223,12 +294,12 @@ SERVICES = [
     {
         "@type": "Service",
         "@id": f"{SITE}/products.html#hospital-management",
-        "name": "SatpudaCore Hospital Management SaaS",
-        "serviceType": "Hospital Management SaaS",
+        "name": "Satpuda Core Health - Hospital Management Software",
+        "serviceType": "Hospital Management Software",
         "provider": dict(ORG_REF),
         "areaServed": "IN",
-        "url": f"{SITE}/products.html",
-        "description": "Hospital management SaaS for small hospitals with Android apps for receptionists and doctors on tablets and Android devices. Rs 15000 first-time.",
+        "url": f"{SITE}/health.html",
+        "description": HOSPITAL_DESCRIPTION,
     },
     {
         "@type": "Service",
@@ -346,7 +417,7 @@ FAQ = {
             "name": "What does Satpuda Core Private Limited do?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Satpuda Core Private Limited builds custom websites, Android applications, iOS and Mac applications, Windows desktop software, and other technology products for businesses. We also provide and update SaaS products: SatpudaCore Medical Management for medical stores and pharmacies (offline PC Rs 8000 or PC+Android Rs 10000 first-time, AMC Rs 1000 per year), SatpudaCore Hospital Management SaaS for small hospitals (Rs 15000 first-time) with Android apps for receptionists and doctors on tablets and Android phones, and hotel management SaaS plus other SaaS products coming soon. Custom websites: Rs 6000 to Rs 100000. Custom Android, desktop, iOS and Mac apps: Rs 40000 to Rs 500000.",
+                "text": "Satpuda Core Private Limited builds custom websites, Android applications, iOS and Mac applications, Windows desktop software, and other technology products for businesses. We also provide and update SaaS products: SatpudaCore Medical Management for medical stores and pharmacies (offline PC Rs 8000 or PC+Android Rs 10000 first-time, AMC Rs 1000 per year), Satpuda Core Health hospital management software for hospitals, nursing homes and clinics (six monthly plans from Rs 399 to Rs 4499 per month before GST) with Windows and Android apps for receptionists and doctors on tablets and phones, and hotel management SaaS plus other SaaS products coming soon. Custom websites: Rs 6000 to Rs 100000. Custom Android, desktop, iOS and Mac apps: Rs 40000 to Rs 500000.",
             },
         },
         {
@@ -359,10 +430,10 @@ FAQ = {
         },
         {
             "@type": "Question",
-            "name": "What is SatpudaCore Hospital Management?",
+            "name": "What is Satpuda Core Health?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "SatpudaCore Hospital Management is hospital management SaaS for small hospitals from Satpuda Core Private Limited. It includes Android apps for receptionists and doctors to use on tablets and Android phones. First-time payment is Rs 15000.",
+                "text": "Satpuda Core Health is hospital management software for Indian hospitals, nursing homes and clinics from Satpuda Core Private Limited. It covers OPD, IPD, laboratory, operation theatre, obstetrics, radiology, casualty, ABDM (ABHA) and MJPJAY, PM-JAY and CGHS scheme claims, with Windows and Android apps for receptionists and doctors on tablets and phones. Satpuda Core Health hospital management software is sold on six monthly plans, prices before 18% GST: Clinic Rs 399, Day-care centre Rs 599, Clinic Plus Rs 749, Hospital Rs 1499, Hospital Plus Rs 2499 and Multi-specialty Rs 4499 per month. Paying for a year costs ten months, so two are free, and a one-time setup fee of Rs 1999 to Rs 19999 applies depending on the plan.",
             },
         },
         {
@@ -378,7 +449,7 @@ FAQ = {
             "name": "What are all Satpuda Core service and SaaS prices?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "SatpudaCore Medical Management PC: Rs 8000 first-time. PC + Android: Rs 10000 first-time. AMC: Rs 1000 per year. SatpudaCore Hospital Management SaaS: Rs 15000 first-time. Custom websites: Rs 6000 to Rs 100000. Custom Android, desktop, iOS and Mac applications: Rs 40000 to Rs 500000.",
+                "text": "SatpudaCore Medical Management PC: Rs 8000 first-time. PC + Android: Rs 10000 first-time. AMC: Rs 1000 per year. Satpuda Core Health hospital management software: six monthly plans, Clinic Rs 399, Day-care centre Rs 599, Clinic Plus Rs 749, Hospital Rs 1499, Hospital Plus Rs 2499, Multi-specialty Rs 4499 per month before GST, plus a one-time setup of Rs 1999 to Rs 19999. Custom websites: Rs 6000 to Rs 100000. Custom Android, desktop, iOS and Mac applications: Rs 40000 to Rs 500000.",
             },
         },
         {
@@ -391,10 +462,10 @@ FAQ = {
         },
         {
             "@type": "Question",
-            "name": "How much is hospital management software?",
+            "name": "How much does Satpuda Core Health hospital management software cost?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "SatpudaCore Hospital Management SaaS for small hospitals is Rs 15000 first-time, including Android apps for receptionists and doctors.",
+                "text": "Satpuda Core Health hospital management software is sold on six monthly plans, prices before 18% GST: Clinic Rs 399, Day-care centre Rs 599, Clinic Plus Rs 749, Hospital Rs 1499, Hospital Plus Rs 2499 and Multi-specialty Rs 4499 per month. Paying for a year costs ten months, so two are free, and a one-time setup fee of Rs 1999 to Rs 19999 applies depending on the plan. A module that is not in your plan can be added on its own from Rs 75 per month. Extra beds are Rs 75 per month for every 10 beds and extra file storage Rs 149 per month for every 10 GB. ABDM (ABHA) is free on every plan.",
             },
         },
         {
@@ -486,6 +557,42 @@ PAGES = {
         },
         "breadcrumb": [("Home", f"{SITE}/"), ("Services", f"{SITE}/services.html")],
     },
+    "health.html": {
+        "page": {
+            "@type": "WebPage",
+            "@id": f"{SITE}/health.html#webpage",
+            "url": f"{SITE}/health.html",
+            "name": "Satpuda Core Health | Hospital Management Software & Pricing",
+            "description": HOSPITAL_DESCRIPTION,
+            "isPartOf": dict(WEBSITE_REF),
+            "about": dict(ORG_REF),
+            "publisher": dict(ORG_REF),
+            "inLanguage": "en-IN",
+        },
+        "breadcrumb": [
+            ("Home", f"{SITE}/"),
+            ("Products", f"{SITE}/products.html"),
+            ("Satpuda Core Health", f"{SITE}/health.html"),
+        ],
+    },
+    "medical.html": {
+        "page": {
+            "@type": "WebPage",
+            "@id": f"{SITE}/medical.html#webpage",
+            "url": f"{SITE}/medical.html",
+            "name": "SatpudaCore Medical Management | Medical Store Software",
+            "description": "SatpudaCore Medical Management is billing and stock software for medical stores and pharmacies from Satpuda Core Private Limited, for Windows PC and Android. Rs 12999 one-time, with no yearly renewal.",
+            "isPartOf": dict(WEBSITE_REF),
+            "about": dict(ORG_REF),
+            "publisher": dict(ORG_REF),
+            "inLanguage": "en-IN",
+        },
+        "breadcrumb": [
+            ("Home", f"{SITE}/"),
+            ("Products", f"{SITE}/products.html"),
+            ("SatpudaCore Medical Management", f"{SITE}/medical.html"),
+        ],
+    },
     "download.html": {
         "page": {
             "@type": "WebPage",
@@ -561,6 +668,29 @@ def write_asset_files() -> None:
     )
     (assets / "schema-organization.jsonld.html").write_text(
         script_block(ORGANIZATION) + "\n",
+        encoding="utf-8",
+    )
+    # One machine-readable graph of everything, for crawlers and AI agents that fetch
+    # a file rather than parse the pages. Generated here so it cannot drift out of
+    # step with the JSON-LD in the pages.
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [ORGANIZATION, WEBSITE, *APPS, *SERVICES, FAQ],
+    }
+    (assets / "schema-core.json").write_text(
+        json.dumps(graph, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    # These two were hand-written copies that drifted and kept serving old prices.
+    # They are generated from the same nodes now so that cannot happen again.
+    (assets / "schema-home-scripts.html").write_text(
+        "<!-- Schema.org scripts for the home page: generated by assets/build_schema.py -->\n"
+        + build_schema_section(PAGES["index.html"])
+        + "\n",
+        encoding="utf-8",
+    )
+    (assets / "schema-organization.json").write_text(
+        json.dumps({"@context": "https://schema.org", **ORGANIZATION}, indent=2, ensure_ascii=False)
+        + "\n",
         encoding="utf-8",
     )
 

@@ -6,10 +6,8 @@
     var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
         'July', 'August', 'September', 'October', 'November', 'December'];
 
-    var form = document.getElementById('verify-form');
-    var input = document.getElementById('verify-input');
     var out = document.getElementById('verify-result');
-    if (!form || !input || !out) return;
+    if (!out) return;
 
     function cleanId(value) {
         return String(value || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 40);
@@ -74,6 +72,21 @@
     function showLoading(id) {
         out.innerHTML = '';
         out.appendChild(card('loading', 'bi bi-hourglass-split', 'Checking our records…', 'Credential ID ' + id));
+    }
+
+    function showNoId() {
+        out.innerHTML = '';
+        var box = card('loading', 'bi bi-qr-code-scan', 'Nothing to show yet',
+            'Open this page by scanning the QR code on the document itself.');
+        var p = el('p', 'verify-note');
+        p.appendChild(document.createTextNode('If you cannot scan it, the document also prints a Credential ID. '));
+        p.appendChild(document.createTextNode('Send that ID to '));
+        var a = el('a', null, 'satpudacoreprivatelimited@gmail.com');
+        a.href = 'mailto:satpudacoreprivatelimited@gmail.com?subject=' + encodeURIComponent('Document check');
+        p.appendChild(a);
+        p.appendChild(document.createTextNode(' and we will confirm the document for you.'));
+        box.appendChild(p);
+        out.appendChild(box);
     }
 
     function showNotFound(id) {
@@ -152,13 +165,9 @@
         out.appendChild(box);
     }
 
-    function lookup(id, pushUrl) {
-        if (!id) { out.innerHTML = ''; return; }
-        input.value = id;
+    function lookup(id) {
+        if (!id) { showNoId(); return; }
         showLoading(id);
-        if (pushUrl && window.history && window.history.replaceState) {
-            try { window.history.replaceState(null, '', '/verify?id=' + id); } catch (e) { /* ignore */ }
-        }
         fetch(DATA_BASE + encodeURIComponent(id) + '.json', { cache: 'no-store' })
             .then(function (res) {
                 if (res.status === 404) { showNotFound(id); return null; }
@@ -173,13 +182,5 @@
             .catch(function () { showError(id); });
     }
 
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var id = cleanId(input.value);
-        if (!id) { input.focus(); return; }
-        lookup(id, true);
-    });
-
-    var initial = idFromUrl();
-    if (initial) lookup(initial, false);
+    lookup(idFromUrl());
 })();

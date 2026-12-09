@@ -2202,67 +2202,6 @@ section {
     .verify-brand .logo { height: 32px; }
 }
 
-.verify-search {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 26px 24px;
-    box-shadow: var(--shadow);
-}
-
-.verify-search label {
-    display: block;
-    font-weight: 700;
-    font-size: 0.82rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 10px;
-}
-
-.verify-search-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.verify-search input {
-    flex: 1 1 240px;
-    min-width: 0;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    color: var(--text);
-    padding: 14px 16px;
-    font-size: 1.02rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    font-family: inherit;
-}
-
-.verify-search input::placeholder {
-    color: var(--muted);
-    font-weight: 500;
-    letter-spacing: 0.04em;
-}
-
-.verify-search input:focus {
-    outline: none;
-    border-color: var(--badge-border);
-    box-shadow: var(--glow);
-}
-
-.verify-search .btn-main {
-    flex: 0 0 auto;
-}
-
-.verify-hint {
-    color: var(--muted);
-    font-size: 0.92rem;
-    margin: 14px 0 0;
-}
-
 .verify-card {
     position: relative;
     background: var(--surface);
@@ -2428,7 +2367,6 @@ section {
 .verify-privacy { font-size: 0.88rem; }
 
 @media (max-width: 575.98px) {
-    .verify-search .btn-main { width: 100%; justify-content: center; }
     .verify-who h3 { font-size: 1.4rem; }
     .verify-card { padding: 24px 18px; }
 }

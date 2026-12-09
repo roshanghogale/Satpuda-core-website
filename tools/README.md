@@ -114,3 +114,23 @@ python tools/letters/flatten_pdf.py "letter.pdf"
 That writes `letter (print-safe).pdf` — one lossless 300 dpi image per page, no
 fonts, no transparency, no patterns, same A4 size. The QR code still scans. The
 text is no longer selectable, so send the normal PDF by e-mail and print this one.
+
+## Issue a letter end to end
+
+`tools/letters/people/*.json` holds one file per person. One command does
+everything — Credential ID, verification record, QR code, PDF and a print-safe
+copy:
+
+```
+python tools/letters/issue_letter.py tools/letters/people/prasad.json
+```
+
+Copy an existing JSON for the next person and edit it. Leave `id` out and a new
+Credential ID is generated; keep the `id` that the first run printed and the
+letter can be re-issued without the QR changing.
+
+A field left empty prints as a dotted line on the letter and is hidden on the
+verification page, so a letter can be drafted before the start date is settled.
+
+**The QR opens "No record found" until the website is pushed.** Commit and push
+after issuing.

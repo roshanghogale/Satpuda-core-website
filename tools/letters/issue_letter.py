@@ -100,7 +100,8 @@ def main():
     print("Verify URL    : %s" % url)
 
     # 3. fill the letter
-    chips = "".join('<span class="chip">%s</span>' % f for f in d.get("focus", []))
+    chip_cls = d.get("chip_class", "chip")
+    chips = "".join('<span class="%s">%s</span>' % (chip_cls, f) for f in d.get("focus", []))
     first = d.get("first_name") or d["name"].split()[0]
     tokens = {
         "DOCTITLE": d.get("doctitle", "Internship Offer Letter"),
@@ -123,15 +124,19 @@ def main():
         "CREDENTIAL_ID": cid,
         "QR": qr_path.replace("\\", "/"),
         "INTRO": d.get("intro", ""),
+        "BODY": d.get("body", ""),
+        "SIGNATORY": d.get("signatory", ""),
+        "SIGNATORY_ROLE": d.get("signatory_role", ""),
     }
-    never_dotted = {"FOCUS_CHIPS", "INTRO", "QR"}
-    src = io.open(os.path.join(HERE, "letter.html"), encoding="utf-8").read()
+    never_dotted = {"FOCUS_CHIPS", "INTRO", "BODY", "QR"}
+    template = d.get("template", "letter.html")
+    src = io.open(os.path.join(HERE, template), encoding="utf-8").read()
     for k, v in tokens.items():
         if not v and k not in never_dotted:
             v = DOTTED
         src = src.replace("{{%s}}" % k, v)
 
-    tmp = os.path.join(HERE, "_filled_letter.html")
+    tmp = os.path.join(HERE, "_filled_" + template)
     io.open(tmp, "w", encoding="utf-8", newline="\n").write(src)
 
     os.makedirs(a.out, exist_ok=True)

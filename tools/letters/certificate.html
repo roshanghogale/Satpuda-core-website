@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{DOCTITLE}} - {{CANDIDATE}} - Satpuda Core Private Limited</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter','Segoe UI',Arial,sans-serif; color: #1f2740;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* the company letterhead, as the page itself */
+.sheet { position: relative; width: 210mm; height: 297mm; overflow: hidden;
+         background-image: url("assets/letterhead.png");
+         background-size: 210mm 297mm; background-repeat: no-repeat; }
+
+/* the letterhead's own header ends at 47mm and its footer starts at 267mm */
+.inner { position: absolute; left: 20mm; right: 20mm; top: 52mm; bottom: 38mm; }
+
+.ref { display: flex; justify-content: space-between; font-size: 8.2pt; color: #5b6480; }
+.cmid { position: absolute; left: 0; right: 0; top: 10mm; bottom: 44mm;
+        display: flex; flex-direction: column; justify-content: center; }
+.ref b { color: #101a3d; }
+
+.ctitle { text-align: center; }
+.ctitle h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 25pt; font-weight: 700;
+             color: #101a3d; letter-spacing: 1.2px; line-height: 1.15; }
+.ctitle .rule { width: 56mm; height: 2.6px; margin: 4mm auto 0;
+                background: linear-gradient(90deg,#c026d3,#7c3aed,#2563eb,#06b6d4); border-radius: 2px; }
+.ctitle .kind { margin-top: 3.5mm; font-size: 8pt; font-weight: 700; letter-spacing: 3px;
+                text-transform: uppercase; color: #7c3aed; }
+
+.lead { text-align: center; margin-top: 10mm; font-size: 10pt; color: #5b6480;
+        letter-spacing: 2.4px; text-transform: uppercase; font-weight: 600; }
+.cname { text-align: center; font-family: 'Great Vibes', cursive; font-size: 34pt; line-height: 1.2;
+         color: #6d28d9; word-spacing: 6px; margin: 2mm 0 1mm; }
+.cname-u { width: 86mm; height: 1px; background: #d7dbe8; margin: 0 auto 7mm; }
+
+.ctext { font-size: 10.6pt; line-height: 1.85; text-align: center; color: #1f2740; }
+.ctext b { color: #101a3d; }
+.ctext p { margin-bottom: 3mm; }
+
+.cchips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6mm; }
+.cchip { background: rgba(238,242,255,0.85); border: 1px solid #dbe2fb; color: #2f3b63;
+         border-radius: 999px; padding: 3px 12px; font-size: 8.2pt; font-weight: 600; }
+
+.cfoot { position: absolute; left: 0; right: 0; bottom: 0; display: flex;
+         align-items: flex-end; justify-content: space-between; gap: 8mm; }
+.cverify { display: flex; gap: 3.5mm; align-items: center; }
+.cverify img { width: 26mm; height: 26mm; }
+.cverify .t { font-size: 7pt; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #8b94ad; }
+.cverify .v { font-size: 10.5pt; font-weight: 800; color: #c026d3; }
+.cverify .u { font-size: 7.4pt; font-weight: 700; color: #2563eb; }
+.cverify .d { font-size: 7pt; color: #6b7694; max-width: 46mm; margin-top: 1mm; }
+.csign { text-align: center; min-width: 62mm; }
+.csign .line { border-bottom: 1px solid #b9c0d4; height: 14mm; }
+.csign .n { font-size: 9pt; font-weight: 800; color: #101a3d; margin-top: 2mm; }
+.csign .r { font-size: 7.8pt; color: #6b7694; }
+.fill { display: inline-block; min-width: 38mm; border-bottom: 1px dotted #9aa3bd; }
+</style>
+</head><body>
+
+<div class="sheet">
+<div class="inner">
+
+  <div class="ref">
+    <div>Ref. No. <b>{{REF}}</b></div>
+    <div>Date of Issue <b>{{DATE}}</b></div>
+  </div>
+
+  <div class="cmid">
+  <div class="ctitle">
+    <h1>{{DOCTITLE}}</h1>
+    <div class="rule"></div>
+    <div class="kind">{{ROLE_SHORT}}</div>
+  </div>
+
+  <div class="lead">This is to certify that</div>
+  <div class="cname">{{CANDIDATE}}</div>
+  <div class="cname-u"></div>
+
+  <div class="ctext">
+    {{BODY}}
+  </div>
+
+  <div class="cchips">{{FOCUS_CHIPS}}</div>
+  </div>
+
+  <div class="cfoot">
+    <div class="cverify">
+      <img src="{{QR}}">
+      <div>
+        <div class="t">Credential ID</div>
+        <div class="v">{{CREDENTIAL_ID}}</div>
+        <div class="u">satpudacore.in/verify</div>
+        <div class="d">Scan the code to confirm this certificate on our website.</div>
+      </div>
+    </div>
+    <div class="csign">
+      <div class="line"></div>
+      <div class="n">{{SIGNATORY}}</div>
+      <div class="r">{{SIGNATORY_ROLE}}<br>For Satpuda Core Private Limited</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+</body></html>

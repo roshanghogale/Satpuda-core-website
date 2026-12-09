@@ -149,3 +149,24 @@ entrepreneurship" is one of its stated objectives. Two things have to be right:
 
 The engagement letter from the company must likewise be signed by a director
 other than the student.
+
+## Certificates
+
+`certificate.html` prints on the company letterhead
+(`tools/letters/assets/letterhead.png`, the A4 render of
+`Satpuda_Core_Letterhead_Updated.pdf`). Its own header ends at 47 mm and its
+footer starts at 267 mm, so the content sits between 52 mm and 259 mm.
+
+Issue one exactly like a letter — add `"template": "certificate.html"` and
+`"chip_class": "cchip"` to the person's JSON, then:
+
+```
+python tools/letters/issue_letter.py tools/letters/people/<name>-certificate.json
+```
+
+A certificate needs its **own** Credential ID, separate from the offer letter —
+leave `id` out of the certificate JSON so a new one is generated.
+
+**A certificate states a period that has actually been worked.** Fill `body`
+with the real start and end dates; never issue one before the internship ends,
+and never let the student sign it as the company.

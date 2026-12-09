@@ -9,3 +9,6 @@
 # Cloudflare's clean-URL handling then redirects /verify.html -> /verify and the ID
 # is lost. Carry the ID across in the query string instead.
 /verify/* /verify?id=:splat 301
+
+# The letter templates live in the repo but are not part of the public site.
+/tools/* / 301

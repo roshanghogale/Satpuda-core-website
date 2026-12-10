@@ -25,7 +25,7 @@ keeps live text but some printer drivers choke on its gradients.
 
 ```json
 {
-  "id": "SCPL-SDE26-DGRT9R",          // omit on a first issue; pin it afterwards
+  "id": "SCPL-AND26-2U89RJ",          // omit on a first issue; the script pins it
   "code": "SDE",                       // 3 letters, used in the generated ID
   "template": "letter.html",           // or "certificate.html"
   "chip_class": "chip",                // "cchip" for certificate.html

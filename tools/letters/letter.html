@@ -101,10 +101,15 @@ p b { color: #141c3a; }
    a real stamp is pressed down on top of whatever is already printed, so it must
    not push the content above it up the page. */
 .sealslot, .stampslot { position: relative; height: 0; }
-.stampslot img { position: absolute; bottom: 3mm; left: 50%; transform: translateX(-50%); width: 36mm; }
+.stampslot img { position: absolute; bottom: -3.5mm; left: 50%;
+                 transform: translateX(calc(-50% + 6mm)); width: 36mm; }
 .sealslot .seal { position: absolute; bottom: 3mm; left: 50%; transform: translateX(-50%); margin: 0; }
-.signslot { height: 15mm; display: flex; align-items: flex-start; justify-content: center; padding-top: 1.5mm; }
-.signslot img { width: 30mm; }
+/* The line the signature sits on, where the date used to be. The image is
+   absolutely placed so it rests on that line and crosses it slightly, the
+   way a pen does, without changing the height of the block. */
+.signslot { height: 16mm; position: relative; border-bottom: 1px solid #aeb5cb; }
+.signslot img { position: absolute; left: 50%; bottom: -1.5mm;
+                transform: translateX(-50%); width: 28mm; }
 .sigs { display: flex; gap: 5mm; align-items: stretch; }
 .sigs > div { flex: 1; text-align: center; display: flex; flex-direction: column; justify-content: flex-end; }
 .sigs > div.co { flex: 0 0 60mm; }

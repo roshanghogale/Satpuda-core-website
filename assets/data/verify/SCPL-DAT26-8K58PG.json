@@ -1,0 +1,29 @@
+{
+  "id": "SCPL-DAT26-8K58PG",
+  "status": "active",
+  "document": "Internship Offer Letter",
+  "reference": "SCPL/HR/OL/2026/1210",
+  "name": "Pranali Gajanan Lokhande",
+  "role": "Data Analyst (Intern)",
+  "domain": "Data Analytics & Business Intelligence",
+  "institution": "Sadhana Shikshan Mandal's Saraswati College, Shegaon",
+  "university": "Sant Gadge Baba Amravati University (SGBAU), Amravati",
+  "issued": "2026-12-10",
+  "start": "2026-12-21",
+  "end": "",
+  "duration": "Five months (22 weeks)",
+  "mode": "Remote",
+  "focus": [
+    "Power BI",
+    "SQL",
+    "Microsoft Excel",
+    "Tableau",
+    "Data Cleaning",
+    "Data Analysis",
+    "Python (Pandas / NumPy)",
+    "Dashboards & Reports",
+    "Data Visualisation",
+    "Business Metrics"
+  ],
+  "note": ""
+}

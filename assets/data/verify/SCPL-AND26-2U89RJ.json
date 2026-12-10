@@ -1,0 +1,29 @@
+{
+  "id": "SCPL-AND26-2U89RJ",
+  "status": "active",
+  "document": "Internship Offer Letter",
+  "reference": "SCPL/HR/OL/2026/1210",
+  "name": "Roshan Haridas Ghogale",
+  "role": "Android Developer (Intern)",
+  "domain": "Mobile Application Development (Android)",
+  "institution": "Sadhana Shikshan Mandal's Saraswati College, Shegaon",
+  "university": "Sant Gadge Baba Amravati University (SGBAU), Amravati",
+  "issued": "2026-12-10",
+  "start": "2026-12-21",
+  "end": "",
+  "duration": "Five months (22 weeks)",
+  "mode": "Remote",
+  "focus": [
+    "Android (Kotlin / Java)",
+    "Jetpack Compose",
+    "Material Design",
+    "SQLite / Room",
+    "REST APIs",
+    "Offline Sync",
+    "Play Store Release",
+    "App Performance",
+    "Git & GitHub",
+    "Testing & Debugging"
+  ],
+  "note": ""
+}

@@ -1,0 +1,29 @@
+{
+  "id": "SCPL-UIX26-C3QC6W",
+  "status": "active",
+  "document": "Internship Offer Letter",
+  "reference": "SCPL/HR/OL/2026/1210",
+  "name": "Prasad GopalKrushna Jawanjal",
+  "role": "UI & UX Designer (Intern)",
+  "domain": "Product Design (UI & UX)",
+  "institution": "Sadhana Shikshan Mandal's Saraswati College, Shegaon",
+  "university": "Sant Gadge Baba Amravati University (SGBAU), Amravati",
+  "issued": "2026-12-10",
+  "start": "2026-12-21",
+  "end": "",
+  "duration": "Five months (22 weeks)",
+  "mode": "Remote",
+  "focus": [
+    "User Research",
+    "Wireframing",
+    "Figma",
+    "Prototyping",
+    "Design Systems",
+    "Interaction Design",
+    "Responsive Layouts",
+    "Accessibility",
+    "Usability Testing",
+    "Developer Handoff"
+  ],
+  "note": ""
+}

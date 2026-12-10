@@ -72,6 +72,16 @@ def main():
     d = json.load(io.open(a.person, encoding="utf-8"))
     cid = (d.get("id") or "").strip().upper() or make_id(d.get("code", "GEN"))
 
+    # Pin a freshly minted ID back into the person file straight away. Without this
+    # every re-run mints another one, leaving orphan verification records behind and
+    # changing the QR on a letter that may already have been sent.
+    if d.get("id") != cid:
+        d["id"] = cid
+        d = {k: d[k] for k in ["id"] + [k for k in d if k != "id"]}
+        io.open(a.person, "w", encoding="utf-8", newline="\n").write(
+            json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+        print("Credential ID %s pinned into %s" % (cid, os.path.basename(a.person)))
+
     # 1. the verification record - only what confirms the document, never roll numbers
     rec = {
         "id": cid,

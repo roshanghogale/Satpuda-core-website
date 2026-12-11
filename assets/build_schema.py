@@ -38,7 +38,7 @@ COMPANY_DESCRIPTION = (
     "applications, Windows desktop software, and other technology products for businesses. "
     "We also provide SaaS products: SatpudaCore Medical Management for medical stores and "
     "pharmacies at ₹12,999 one-time, Satpuda Core Health hospital management software for "
-    "hospitals, nursing homes and clinics on six monthly plans from ₹399 to ₹4,499 before "
+    "hospitals, nursing homes and clinics on seven monthly plans from ₹499 to ₹5,999 before "
     "GST with Windows and Android apps for receptionists and doctors on tablets and phones, "
     "and more SaaS including hotel management coming soon."
 )
@@ -50,47 +50,85 @@ WEBSITE_DESCRIPTION = (
 )
 
 HEALTH_PLANS = [
-    ("Clinic", "399", "Single-doctor OPD clinic. No beds, 2 GB file storage. "
-     "₹3,990 per year. One-time setup ₹1,999."),
-    ("Day-care centre", "599", "Dialysis, physiotherapy or chemotherapy centre. 10 beds, 5 GB "
-     "file storage. ₹5,990 per year. One-time setup ₹2,999."),
-    ("Clinic Plus", "749", "Polyclinic with several doctors and a laboratory. No beds, 5 GB file "
-     "storage. ₹7,490 per year. One-time setup ₹2,999."),
-    ("Hospital", "1499", "Up to 20 beds, with operation theatre, IPD, obstetrics and scheme "
-     "claims. 15 GB file storage. ₹14,990 per year. One-time setup ₹4,999. Technician visits included."),
-    ("Hospital Plus", "2499", "20 to 50 beds with radiology, casualty, newborn and charity "
-     "modules. 30 GB file storage. ₹24,990 per year. One-time setup ₹9,999. Technician visits included."),
-    ("Multi-specialty", "4499", "50 to 150 beds with every module including online booking and "
-     "the voice assistant. 60 GB file storage. ₹44,990 per year. One-time setup ₹19,999. Technician visits included."),
+    ("Clinic", "499", "Single-doctor OPD clinic. No beds, 2 GB file storage. "
+     "\u20b94,999 per year. One-time setup \u20b92,999."),
+    ("Clinic Plus", "999", "Polyclinic with several doctors and a laboratory. No beds, 5 GB file "
+     "storage. \u20b99,999 per year. One-time setup \u20b94,999."),
+    ("Day-care centre", "799", "Dialysis, physiotherapy or chemotherapy centre. 10 beds, 5 GB "
+     "file storage. \u20b97,999 per year. One-time setup \u20b94,999."),
+    ("Hospital", "1999", "Up to 20 beds, with IPD wards, hospital stock, obstetrics, vaccination "
+     "and insurance or scheme claims. 15 GB file storage. \u20b919,999 per year. One-time setup "
+     "\u20b99,999. Technician visits included."),
+    ("Hospital Plus", "3499", "20 to 50 beds, adding the operation theatre, radiology, casualty, "
+     "newborn or NICU, day-care sessions and charity modules. 30 GB file storage. \u20b934,999 "
+     "per year. One-time setup \u20b919,999. Technician visits included."),
+    ("Hospital Plus X-ray", "3999", "Hospital Plus with X-ray and sonography and 100 GB of file "
+     "storage for films. 50 beds. \u20b939,999 per year. One-time setup \u20b919,999. "
+     "Technician visits included."),
+    ("Multi-specialty", "5999", "50 to 150 beds with every module switched on, including online "
+     "booking and the voice assistant. 60 GB file storage. \u20b959,999 per year. One-time setup "
+     "\u20b934,999. Technician visits included."),
 ]
 
 HEALTH_MODULES = [
-    "Core: patient registration (UHID), staff and doctor logins, fee list, bills, receipts, "
-    "certificates, cash closing, reports",
-    "OPD: appointments, token queue, TV token display, vitals, consultation, prescription, follow-up",
-    "ABDM (ABHA): create and verify ABHA, Scan and Share QR, link and request records (M1-M3)",
-    "Laboratory: test list with normal ranges, orders, sample labels, results, doctor approval, reports",
-    "IPD and wards: bed board, admission, case paper, medicine round, automatic charges, discharge",
-    "Operation theatre: booking, pre-op checklist, anaesthesia record, operation notes, implants",
-    "Obstetrics: pregnancy register, ANC visits, partograph, delivery, postnatal care",
-    "Radiology and imaging: X-ray, sonography, CT and ECG orders, report templates, sign-off",
-    "Insurance, TPA and schemes: MJPJAY, PM-JAY and CGHS packages, pre-authorisation, claims",
-    "Casualty and emergency: triage, unknown patients, MLC register, police intimation",
-    "Newborn and NICU, day-care sessions, vaccination, hospital stock, charity and IPF",
-    "Online OPD booking, SMS and WhatsApp reminders, medical store link, voice assistant",
-    "Works without internet and syncs by itself, nightly backup, Windows and Android apps",
+    "Core, always included: patient registration (UHID), patient documents, staff and doctor "
+    "logins with permissions, fee list, bills, receipts, certificates, cash closing, reports",
+    "OPD, \u20b9100 per month: appointments, token queue, TV token display, vitals, consultation, "
+    "prescription with dose words in Marathi or Hindi, follow-up",
+    "ABDM (ABHA), free on every plan: create and verify ABHA, Scan and Share QR, link records to "
+    "ABHA, request records from other hospitals (M1-M3)",
+    "Laboratory, \u20b9250 per month: test list with normal ranges, orders, sample labels, "
+    "results with out-of-range in red, doctor approval, report print or link",
+    "Vaccination, \u20b9100 per month: IAP and UIP schedule, doses with batch and expiry, due and "
+    "overdue lists, vaccination card",
+    "Medical store link, \u20b9100 per month: prescriptions and IPD indents go straight to the "
+    "medical store and store bills come onto the hospital bill",
+    "SMS and WhatsApp, \u20b9100 per month: reminders for follow-ups, appointments, vaccines, lab "
+    "reports and dues; share prescriptions and bills on WhatsApp",
+    "IPD and wards, \u20b9600 per month: bed board, admission, advance, case paper, doctor notes, "
+    "medicine round, automatic daily charges, packages, discharge card, final bill",
+    "Hospital stock, \u20b9200 per month: consumables and operation theatre items, purchases, "
+    "issues to ward, theatre or patient, low stock and expiry",
+    "Obstetrics, \u20b9150 per month: pregnancy register, ANC visits, EDD, high-risk list, labour "
+    "partograph, delivery, postnatal care to day 42",
+    "Insurance, TPA and schemes, \u20b9300 per month: pre-authorisation, claims, settlement, "
+    "MJPJAY, PM-JAY and CGHS packages, cashless guard, credit statements",
+    "Operation theatre, \u20b9400 per month: booking, pre-op checklist, anaesthesia record, "
+    "operation note templates, implants, charges posted to the bill",
+    "Radiology and imaging, \u20b9250 per month: X-ray, sonography, CT and ECG orders, report "
+    "templates, radiologist sign-off, image or PDF upload",
+    "Casualty and emergency, \u20b9150 per month: triage, unknown patients, MLC register, police "
+    "intimation letter, admit or refer",
+    "Charity and IPF, \u20b9150 per month: for charitable trust hospitals, indigent and weaker "
+    "section cases, concessions, monthly IPF report",
+    "Day-care sessions, \u20b9200 per month: dialysis, physiotherapy and chemotherapy plans, "
+    "every session recorded, per-session or package charges",
+    "Newborn and NICU, \u20b9200 per month: birth record, APGAR, birth vaccines, NICU chart with "
+    "warnings, newborn print",
+    "Online booking and links, \u20b9150 per month: online OPD booking by QR poster, report and "
+    "prescription links, patient feedback",
+    "Voice assistant, \u20b9150 per month: dictate prescriptions on the doctor's PC in Marathi, "
+    "Hindi or English",
+    "Free with every plan: Windows and Android apps, works without internet and syncs by itself, "
+    "one set of data across many PCs and phones, nightly backup, software updates, ABDM",
 ]
 
 HOSPITAL_DESCRIPTION = (
     "Satpuda Core Health is hospital management software for Indian hospitals, nursing homes and "
-    "clinics, with Windows and Android apps for receptionists and doctors on tablets and phones. It "
-    "is sold on six monthly plans, prices before 18% GST: Clinic ₹399 per month, Day-care centre "
-    "₹599, Clinic Plus ₹749, Hospital (up to 20 beds, with operation theatre) ₹1,499, Hospital Plus "
-    "(20 to 50 beds) ₹2,499, and Multi-specialty (50 to 150 beds, every module) ₹4,499. Paying for "
-    "a year costs ten months, so two months are free. A one-time setup fee of ₹1,999 to ₹19,999 "
-    "applies depending on the plan. Modules not in a plan can be added on their own from ₹75 per "
-    "month. Extra beds cost ₹75 per month for every 10 beds and extra file storage ₹149 per month "
-    "for every 10 GB. ABDM (ABHA) is free on every plan. Visits by a technician are included on the Hospital, Hospital Plus and Multi-specialty plans; on the Clinic, Day-care centre and Clinic Plus plans a visit is charged by the distance and the work, told to you before the visit."
+    "clinics, with Windows and Android apps for receptionists and doctors on tablets and phones. "
+    "It is sold on seven monthly plans, prices before 18% GST: Clinic \u20b9499 per month, "
+    "Day-care centre \u20b9799, Clinic Plus \u20b9999, Hospital (up to 20 beds) \u20b91,999, "
+    "Hospital Plus (20 to 50 beds, with operation theatre, radiology and casualty) \u20b93,499, "
+    "Hospital Plus X-ray (the same with X-ray, sonography and 100 GB for films) \u20b93,999, and "
+    "Multi-specialty (50 to 150 beds, every module) \u20b95,999. Paying for a year costs ten "
+    "months, so two months are free. A one-time setup fee of \u20b92,999 to \u20b934,999 applies "
+    "depending on the plan. Modules not in a plan can be added on their own from \u20b9100 per "
+    "month. A custom plan is Core \u20b9399 plus the modules you pick, with 10 beds and 5 GB "
+    "included, minimum \u20b9499 per month. Extra beds cost \u20b9100 per month for every 10 "
+    "beds and extra file storage \u20b9199 per month for every 10 GB. ABDM (ABHA) is free on "
+    "every plan. Visits by a technician are included on the Hospital plan and above; on the "
+    "Clinic, Clinic Plus and Day-care centre plans a visit is charged by the distance and the "
+    "work, told to you before the visit."
 )
 
 ORGANIZATION = {
@@ -248,9 +286,9 @@ APPS = [
         "offers": {
             "@type": "AggregateOffer",
             "priceCurrency": "INR",
-            "lowPrice": "399",
-            "highPrice": "4499",
-            "offerCount": 6,
+            "lowPrice": "499",
+            "highPrice": "5999",
+            "offerCount": 7,
             "availability": "https://schema.org/InStock",
             "url": f"{SITE}/health.html#pricing",
             "seller": dict(ORG_REF),
@@ -417,7 +455,7 @@ FAQ = {
             "name": "What does Satpuda Core Private Limited do?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Satpuda Core Private Limited builds custom websites, Android applications, iOS and Mac applications, Windows desktop software, and other technology products for businesses. We also provide and update SaaS products: SatpudaCore Medical Management for medical stores and pharmacies (offline PC ₹8,000 or PC+Android ₹10,000 first-time, AMC ₹1,000 per year), Satpuda Core Health hospital management software for hospitals, nursing homes and clinics (six monthly plans from ₹399 to ₹4,499 per month before GST) with Windows and Android apps for receptionists and doctors on tablets and phones, and hotel management SaaS plus other SaaS products coming soon. Custom websites: ₹6,000 to ₹1,00,000. Custom Android, desktop, iOS and Mac apps: ₹40,000 to ₹5,00,000.",
+                "text": "Satpuda Core Private Limited builds custom websites, Android applications, iOS and Mac applications, Windows desktop software, and other technology products for businesses. We also provide and update SaaS products: SatpudaCore Medical Management for medical stores and pharmacies (offline PC ₹8,000 or PC+Android ₹10,000 first-time, AMC ₹1,000 per year), Satpuda Core Health hospital management software for hospitals, nursing homes and clinics (seven monthly plans from ₹499 to ₹5,999 per month before GST) with Windows and Android apps for receptionists and doctors on tablets and phones, and hotel management SaaS plus other SaaS products coming soon. Custom websites: ₹6,000 to ₹1,00,000. Custom Android, desktop, iOS and Mac apps: ₹40,000 to ₹5,00,000.",
             },
         },
         {
@@ -433,7 +471,7 @@ FAQ = {
             "name": "What is Satpuda Core Health?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Satpuda Core Health is hospital management software for Indian hospitals, nursing homes and clinics from Satpuda Core Private Limited. It covers OPD, IPD, laboratory, operation theatre, obstetrics, radiology, casualty, ABDM (ABHA) and MJPJAY, PM-JAY and CGHS scheme claims, with Windows and Android apps for receptionists and doctors on tablets and phones. Satpuda Core Health hospital management software is sold on six monthly plans, prices before 18% GST: Clinic ₹399, Day-care centre ₹599, Clinic Plus ₹749, Hospital ₹1,499, Hospital Plus ₹2,499 and Multi-specialty ₹4,499 per month. Paying for a year costs ten months, so two are free, and a one-time setup fee of ₹1,999 to ₹19,999 applies depending on the plan.",
+                "text": "Satpuda Core Health is hospital management software for Indian hospitals, nursing homes and clinics from Satpuda Core Private Limited. It covers OPD, IPD, laboratory, operation theatre, obstetrics, radiology, casualty, ABDM (ABHA) and MJPJAY, PM-JAY and CGHS scheme claims, with Windows and Android apps for receptionists and doctors on tablets and phones. Satpuda Core Health hospital management software is sold on seven monthly plans, prices before 18% GST: Clinic ₹499, Day-care centre ₹799, Clinic Plus ₹999, Hospital ₹1,999, Hospital Plus ₹3,499, Hospital Plus X-ray ₹3,999 and Multi-specialty ₹5,999 per month. Paying for a year costs ten months, so two are free, and a one-time setup fee of ₹2,999 to ₹34,999 applies depending on the plan.",
             },
         },
         {
@@ -449,7 +487,7 @@ FAQ = {
             "name": "What are all Satpuda Core service and SaaS prices?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "SatpudaCore Medical Management PC: ₹8,000 first-time. PC + Android: ₹10,000 first-time. AMC: ₹1,000 per year. Satpuda Core Health hospital management software: six monthly plans, Clinic ₹399, Day-care centre ₹599, Clinic Plus ₹749, Hospital ₹1,499, Hospital Plus ₹2,499, Multi-specialty ₹4,499 per month before GST, plus a one-time setup of ₹1,999 to ₹19,999. Custom websites: ₹6,000 to ₹1,00,000. Custom Android, desktop, iOS and Mac applications: ₹40,000 to ₹5,00,000.",
+                "text": "SatpudaCore Medical Management PC: ₹8,000 first-time. PC + Android: ₹10,000 first-time. AMC: ₹1,000 per year. Satpuda Core Health hospital management software: seven monthly plans, Clinic ₹499, Day-care centre ₹799, Clinic Plus ₹999, Hospital ₹1,999, Hospital Plus ₹3,499, Hospital Plus X-ray ₹3,999 and Multi-specialty ₹5,999 per month before GST, plus a one-time setup of ₹2,999 to ₹34,999. Custom websites: ₹6,000 to ₹1,00,000. Custom Android, desktop, iOS and Mac applications: ₹40,000 to ₹5,00,000.",
             },
         },
         {
@@ -465,7 +503,7 @@ FAQ = {
             "name": "How much does Satpuda Core Health hospital management software cost?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Satpuda Core Health hospital management software is sold on six monthly plans, prices before 18% GST: Clinic ₹399, Day-care centre ₹599, Clinic Plus ₹749, Hospital ₹1,499, Hospital Plus ₹2,499 and Multi-specialty ₹4,499 per month. Paying for a year costs ten months, so two are free, and a one-time setup fee of ₹1,999 to ₹19,999 applies depending on the plan. A module that is not in your plan can be added on its own from ₹75 per month. Extra beds are ₹75 per month for every 10 beds and extra file storage ₹149 per month for every 10 GB. ABDM (ABHA) is free on every plan. Visits by a technician are included on the Hospital, Hospital Plus and Multi-specialty plans; on the Clinic, Day-care centre and Clinic Plus plans a visit is charged by the distance and the work, told to you before the visit.",
+                "text": "Satpuda Core Health hospital management software is sold on seven monthly plans, prices before 18% GST: Clinic ₹499, Day-care centre ₹799, Clinic Plus ₹999, Hospital ₹1,999, Hospital Plus ₹3,499, Hospital Plus X-ray ₹3,999 and Multi-specialty ₹5,999 per month. Paying for a year costs ten months, so two are free, and a one-time setup fee of ₹2,999 to ₹34,999 applies depending on the plan. A module that is not in your plan can be added on its own from ₹100 per month. A custom plan is Core ₹399 plus the modules you pick, with 10 beds and 5 GB included, minimum ₹499 per month. Extra beds are ₹100 per month for every 10 beds and extra file storage ₹199 per month for every 10 GB. ABDM (ABHA) is free on every plan. Visits by a technician are included on the Hospital plan and above.",
             },
         },
         {

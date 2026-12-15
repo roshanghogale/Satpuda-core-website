@@ -44,11 +44,11 @@
 }
 
 [data-theme="dark"] {
-    --bg:          #111317;
-    --surface:     #1d2026;
-    --surface-2:   #272b33;
-    --border:      #343942;
-    --border-firm: #444a55;
+    --bg:          #0b0d11;
+    --surface:     #1b2028;
+    --surface-2:   #252b35;
+    --border:      #39404c;
+    --border-firm: #4c5564;
     --text:        #e7e9ec;
     --text-2:      #b9bec6;
     --muted:       #8b929c;
@@ -63,7 +63,7 @@
     --warn:        #d9a441;
     --warn-soft:   #2c2516;
     --stop:        #e07a7a;
-    --nav-bg:      rgba(17, 19, 23, 0.94);
+    --nav-bg:      rgba(11, 13, 17, 0.94);
     --footer-bg:   #0e0e22;
     --footer-text: #a8aeb6;
     --shadow:      0 1px 2px rgba(0, 0, 0, 0.3);
@@ -359,6 +359,15 @@ section.pt-0 { padding-top: 0; }
     text-transform: uppercase;
 }
 .section-title h2 { margin-bottom: .6rem; }
+/* A section whose eyebrow only restated its heading drops the eyebrow and
+   keeps the accent rule, so it still reads as the start of something. */
+.section-title.is-bare h2::before {
+    content: "";
+    display: block;
+    width: 2.25rem;
+    border-top: 2px solid var(--accent);
+    margin-bottom: .85rem;
+}
 .section-title p { color: var(--muted); margin-bottom: 0; }
 .section-title p a { color: var(--accent); }
 .section-title.is-compact { margin-bottom: 1.25rem; }

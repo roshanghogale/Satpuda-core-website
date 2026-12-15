@@ -74,6 +74,28 @@ HEALTH_PLANS = [
      "\u20b934,999. Up to four technician visits a year included."),
 ]
 
+HEALTH_ONETIME_FEATURES = [
+    "Patient registration: UHID, photo, mobile, address, ABHA number and ABHA QR, duplicate "
+    "check, family linking",
+    "Appointments and doctor-wise tokens: walk-in, advance and review visits",
+    "Live OPD queue with a TV calling display for the waiting hall, nurse vitals entry, and fee "
+    "status before the doctor starts",
+    "Consultation: complaints, history, examination, diagnosis quick picks, advice, follow-up",
+    "Voice on the doctor's PC: dictate the consultation and give commands by voice",
+    "Unlimited prescription formats: A4, A5 or the doctor's own pad, letterhead or pre-printed, "
+    "with dose words in Marathi or Hindi",
+    "Allergy and duplicate-medicine warnings, with chronic conditions shown on every visit",
+    "OPD billing with your own fee list, discounts and receipt numbering, and a day-end "
+    "collection summary by cash, UPI and card",
+    "Certificates and letters: fitness, sickness and medical, on your letterhead with numbering",
+    "Offline-first: registration, queue, consultation and billing keep working without internet "
+    "and sync when it returns",
+    "Windows app, Android app and any web browser, with the same data on each",
+    "Not included, and in Satpuda Core Health Plus instead: IPD and wards, laboratory, "
+    "radiology, operation theatre, casualty, maternity, day-care, insurance and government "
+    "scheme claims, and stock",
+]
+
 HEALTH_MODULES = [
     "Core, always included: patient registration (UHID), patient documents, staff and doctor "
     "logins with permissions, fee list, bills, receipts, certificates, cash closing, reports",
@@ -150,19 +172,24 @@ MEDICAL_DESCRIPTION = (
 )
 
 HEALTH_ONETIME_DESCRIPTION = (
-    "Satpuda Core Health is hospital management software for Indian hospitals, nursing homes and "
-    "clinics, bought once rather than by subscription, with Windows and Android apps and a web "
-    "client. It covers OPD, IPD, laboratory, operation theatre, obstetrics, radiology, casualty, "
-    "ABDM (ABHA) and MJPJAY, PM-JAY and CGHS scheme claims, and runs offline-first so the OPD "
-    "keeps working without internet. The price is \u20b914,999 one time \u2014 under \u20b915,000 "
-    "\u2014 before 18% GST, which is \u20b917,699 paid once. Every module the hospital needs is "
-    "switched on at setup and the price does not change with the module list. There is no monthly "
+    "Satpuda Core Health is OPD software for a single doctor \u2014 a clinic, a consulting room "
+    "or a doctor's own cabin \u2014 bought once rather than by subscription, with Windows and "
+    "Android apps and a web client. It covers patient registration with ABHA, appointments and "
+    "doctor-wise tokens, the live OPD queue with a TV calling display, the consultation, voice "
+    "dictation on the doctor's PC, prescriptions in Marathi or Hindi dose words, OPD billing and "
+    "day-end collection, certificates and letters, and reports. It runs offline-first so the "
+    "clinic keeps working without internet. It does not cover IPD or wards, laboratory, "
+    "radiology, operation theatre, casualty, maternity, day-care, insurance and government "
+    "scheme claims, or stock; those are in Satpuda Core Health Plus. The price is "
+    "\u20b914,999 one time \u2014 under \u20b915,000 \u2014 before 18% GST, which is "
+    "\u20b917,699 paid once. There is no monthly "
     "fee, no renewal, no per-user charge and no charge for updates: lifetime updates, phone, "
     "WhatsApp and online support are free for as long as you use it. Service in person is free for "
     "the first two years from installation. After that an Annual Maintenance Contract is optional "
     "at \u20b91,200 per year, which covers technician visits whatever the distance; without it "
     "nothing is payable and only a visit in person is charged, quoted before the visit. The "
-    "plan-based build, Satpuda Core Health Plus, is billed monthly from \u20b9499 instead."
+    "bigger, plan-based hospital build, Satpuda Core Health Plus, is billed monthly from "
+    "\u20b9499 instead."
 )
 
 ORGANIZATION = {
@@ -292,19 +319,20 @@ APPS = [
     {
         "@type": "SoftwareApplication",
         "@id": f"{SITE}/products.html#health",
-        "name": "Satpuda Core Health - Hospital Management Software",
+        "name": "Satpuda Core Health - OPD Software for One Doctor",
         "alternateName": [
             "Satpuda Core Health One-Time",
-            "SatpudaCore Hospital Management",
+            "SatpudaCore OPD Software",
+            "SatpudaCore Clinic Management",
         ],
         "applicationCategory": "BusinessApplication",
-        "applicationSubCategory": "Hospital Management Software",
+        "applicationSubCategory": "Clinic Management Software",
         "operatingSystem": "Windows, Android",
         "url": f"{SITE}/health.html",
         "publisher": dict(ORG_REF),
         "author": dict(ORG_REF),
         "description": HEALTH_ONETIME_DESCRIPTION,
-        "featureList": HEALTH_MODULES,
+        "featureList": HEALTH_ONETIME_FEATURES,
         "isSimilarTo": {
             "@type": "SoftwareApplication",
             "@id": f"{SITE}/products.html#health-plus",
@@ -314,7 +342,7 @@ APPS = [
             {
                 "@type": "Offer",
                 "name": "One-time licence",
-                "description": "Satpuda Core Health bought once: every module the hospital needs switched on at setup, Windows, Android and web, setup and staff training, free lifetime updates, and free phone, WhatsApp and online support. \u20b914,999 before 18% GST, under \u20b915,000, with nothing payable after.",
+                "description": "Satpuda Core Health bought once: OPD software for one doctor on Windows, Android and web \u2014 registration with ABHA, appointments and tokens, the OPD queue, the consultation, prescriptions, OPD billing and certificates \u2014 with setup and training, free lifetime updates, and free phone, WhatsApp and online support. \u20b914,999 before 18% GST, under \u20b915,000, with nothing payable after.",
                 "price": "14999",
                 "priceCurrency": "INR",
                 "priceSpecification": {
@@ -366,7 +394,7 @@ APPS = [
         "isSimilarTo": {
             "@type": "SoftwareApplication",
             "@id": f"{SITE}/products.html#health",
-            "name": "Satpuda Core Health - Hospital Management Software",
+            "name": "Satpuda Core Health - OPD Software for One Doctor",
         },
         "offers": {
             "@type": "AggregateOffer",
@@ -417,12 +445,12 @@ SERVICES = [
     {
         "@type": "Service",
         "@id": f"{SITE}/products.html#hospital-management",
-        "name": "Satpuda Core Health - Hospital Management Software",
-        "serviceType": "Hospital Management Software",
+        "name": "Satpuda Core Health - OPD Software for One Doctor",
+        "serviceType": "Clinic Management Software",
         "provider": dict(ORG_REF),
         "areaServed": "IN",
         "url": f"{SITE}/health.html",
-        "description": HOSPITAL_DESCRIPTION,
+        "description": HEALTH_ONETIME_DESCRIPTION,
     },
     {
         "@type": "Service",
@@ -540,7 +568,7 @@ FAQ = {
             "name": "What does Satpuda Core Private Limited do?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Satpuda Core Private Limited builds custom websites, Android applications, iOS and Mac applications, Windows desktop software, and other technology products for businesses. We also build and update three software products of our own. SatpudaCore Medical Management runs medical stores and pharmacies: ₹12,999 paid once for PC, Android and web together, with no renewal and an optional ₹1,200 AMC. Satpuda Core Health is hospital management software bought once, ₹14,999 before GST, with free lifetime updates and an optional ₹1,200 AMC. Satpuda Core Health Plus is the plan-based hospital build, on seven monthly plans from ₹499 to ₹5,999 per month before GST. All three have Windows and Android apps for receptionists and doctors on tablets and phones, and hotel management SaaS is coming. Custom websites: ₹6,000 to ₹1,00,000. Custom Android, desktop, iOS and Mac apps: ₹40,000 to ₹5,00,000.",
+                "text": "Satpuda Core Private Limited builds custom websites, Android applications, iOS and Mac applications, Windows desktop software, and other technology products for businesses. We also build and update three software products of our own. SatpudaCore Medical Management runs medical stores and pharmacies: ₹12,999 paid once for PC, Android and web together, with no renewal and an optional ₹1,200 AMC. Satpuda Core Health is OPD software for a single doctor, bought once at ₹14,999 before GST, with free lifetime updates and an optional ₹1,200 AMC. Satpuda Core Health Plus is the plan-based hospital build, on seven monthly plans from ₹499 to ₹5,999 per month before GST. All three have Windows and Android apps for receptionists and doctors on tablets and phones, and hotel management SaaS is coming. Custom websites: ₹6,000 to ₹1,00,000. Custom Android, desktop, iOS and Mac apps: ₹40,000 to ₹5,00,000.",
             },
         },
         {
@@ -556,7 +584,7 @@ FAQ = {
             "name": "What is Satpuda Core Health?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Satpuda Core Health is hospital management software for Indian hospitals, nursing homes and clinics from Satpuda Core Private Limited, bought once rather than by subscription. It covers OPD, IPD, laboratory, operation theatre, obstetrics, radiology, casualty, ABDM (ABHA) and MJPJAY, PM-JAY and CGHS scheme claims, with Windows and Android apps for receptionists and doctors on tablets and phones, and runs offline-first so the OPD keeps working without internet. The price is ₹14,999 one time, under ₹15,000, before 18% GST. Every module the hospital needs is switched on at setup and the price does not change with the module list. Updates and phone, WhatsApp and online support are free for life, service in person is free for the first two years, and an Annual Maintenance Contract covering technician visits is optional at ₹1,200 per year. There is a second, plan-based product called Satpuda Core Health Plus, billed monthly from ₹499.",
+                "text": "Satpuda Core Health is OPD software for a single doctor from Satpuda Core Private Limited, bought once rather than by subscription. It suits a clinic, a consulting room or a doctor's own cabin, and covers patient registration with ABHA number and QR, appointments and doctor-wise tokens, the live OPD queue with a TV calling display, the consultation, voice dictation on the doctor's PC, prescriptions with dose words in Marathi or Hindi, OPD billing and the day-end collection, certificates and letters, and reports. It has Windows and Android apps and a web client, and runs offline-first so the clinic keeps working without internet. It does not cover IPD or wards, laboratory, radiology, operation theatre, casualty, maternity, day-care, insurance and government scheme claims, or stock — a hospital that needs those wants Satpuda Core Health Plus instead. The price is ₹14,999 one time, under ₹15,000, before 18% GST. Updates and phone, WhatsApp and online support are free for life, service in person is free for the first two years, and an Annual Maintenance Contract covering technician visits is optional at ₹1,200 per year.",
             },
         },
         {
@@ -564,7 +592,7 @@ FAQ = {
             "name": "What is Satpuda Core Health Plus, and how is it different from Satpuda Core Health?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "They are two separate hospital management products from Satpuda Core Private Limited, and the difference is how you pay and which build you get. Satpuda Core Health is bought once at ₹14,999 before GST, with free lifetime updates and an optional ₹1,200 AMC. Satpuda Core Health Plus is the plan-based build, billed monthly or yearly on seven plans sized by beds and modules: Clinic ₹499 per month, Day-care centre ₹799, Clinic Plus ₹999, Hospital ₹1,999, Hospital Plus ₹3,499, Hospital Plus X-ray ₹3,999 and Multi-specialty ₹5,999, all before 18% GST, with a one-time setup of ₹2,999 to ₹34,999. Paying for a year costs ten months, so two are free. Choose Satpuda Core Health if you would rather pay once and own it; choose Health Plus if you want a smaller monthly amount, per-module billing and to move up as the hospital grows.",
+                "text": "They are two different products from Satpuda Core Private Limited, and the difference is size before it is price. Satpuda Core Health is OPD software for one doctor: registration, appointments and tokens, the queue, the consultation, prescriptions, OPD billing and certificates, bought once at ₹14,999 before GST with free lifetime updates and an optional ₹1,200 AMC. It has no IPD, laboratory, radiology, operation theatre or scheme claims. Satpuda Core Health Plus is the plan-based build, billed monthly or yearly on seven plans sized by beds and modules: Clinic ₹499 per month, Day-care centre ₹799, Clinic Plus ₹999, Hospital ₹1,999, Hospital Plus ₹3,499, Hospital Plus X-ray ₹3,999 and Multi-specialty ₹5,999, all before 18% GST, with a one-time setup of ₹2,999 to ₹34,999. Paying for a year costs ten months, so two are free. Choose Satpuda Core Health if one doctor runs an OPD and you would rather pay once and own it; choose Health Plus if you admit patients, run a laboratory or an operation theatre, or handle government scheme claims.",
             },
         },
         {
@@ -580,7 +608,7 @@ FAQ = {
             "name": "What are all Satpuda Core service and SaaS prices?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Three products. SatpudaCore Medical Management — ₹12,999 paid once for PC, Android and web, no renewal, optional AMC ₹1,200 per year. Satpuda Core Health — ₹14,999 one time before GST, free lifetime updates, optional AMC ₹1,200 per year. Satpuda Core Health Plus — seven monthly plans, Clinic ₹499, Day-care centre ₹799, Clinic Plus ₹999, Hospital ₹1,999, Hospital Plus ₹3,499, Hospital Plus X-ray ₹3,999 and Multi-specialty ₹5,999 per month before GST, plus a one-time setup of ₹2,999 to ₹34,999. Services: custom websites ₹6,000 to ₹1,00,000; custom Android, desktop, iOS and Mac applications ₹40,000 to ₹5,00,000. All prices are before 18% GST.",
+                "text": "Three products. SatpudaCore Medical Management — ₹12,999 paid once for PC, Android and web, no renewal, optional AMC ₹1,200 per year. Satpuda Core Health, OPD software for one doctor — ₹14,999 one time before GST, free lifetime updates, optional AMC ₹1,200 per year. Satpuda Core Health Plus — seven monthly plans, Clinic ₹499, Day-care centre ₹799, Clinic Plus ₹999, Hospital ₹1,999, Hospital Plus ₹3,499, Hospital Plus X-ray ₹3,999 and Multi-specialty ₹5,999 per month before GST, plus a one-time setup of ₹2,999 to ₹34,999. Services: custom websites ₹6,000 to ₹1,00,000; custom Android, desktop, iOS and Mac applications ₹40,000 to ₹5,00,000. All prices are before 18% GST.",
             },
         },
         {
@@ -596,7 +624,7 @@ FAQ = {
             "name": "How much does Satpuda Core Health Plus hospital management software cost?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Satpuda Core Health Plus is sold on seven monthly plans, prices before 18% GST: Clinic ₹499, Day-care centre ₹799, Clinic Plus ₹999, Hospital ₹1,999, Hospital Plus ₹3,499, Hospital Plus X-ray ₹3,999 and Multi-specialty ₹5,999 per month. Paying for a year costs ten months, so two are free, and a one-time setup fee of ₹2,999 to ₹34,999 applies depending on the plan. A module that is not in your plan can be added on its own from ₹100 per month. A custom plan is Core ₹399 plus the modules you pick, with 10 beds and 5 GB included, minimum ₹499 per month. Extra beds are ₹100 per month for every 10 beds and extra file storage ₹199 per month for every 10 GB. ABDM (ABHA) is free on every plan. Up to four technician visits a year are included on the Hospital plan and above. The other hospital product, Satpuda Core Health, is bought once at ₹14,999 before GST instead.",
+                "text": "Satpuda Core Health Plus is sold on seven monthly plans, prices before 18% GST: Clinic ₹499, Day-care centre ₹799, Clinic Plus ₹999, Hospital ₹1,999, Hospital Plus ₹3,499, Hospital Plus X-ray ₹3,999 and Multi-specialty ₹5,999 per month. Paying for a year costs ten months, so two are free, and a one-time setup fee of ₹2,999 to ₹34,999 applies depending on the plan. A module that is not in your plan can be added on its own from ₹100 per month. A custom plan is Core ₹399 plus the modules you pick, with 10 beds and 5 GB included, minimum ₹499 per month. Extra beds are ₹100 per month for every 10 beds and extra file storage ₹199 per month for every 10 GB. ABDM (ABHA) is free on every plan. Up to four technician visits a year are included on the Hospital plan and above. The other product, Satpuda Core Health, is OPD software for a single doctor and is bought once at ₹14,999 before GST instead.",
             },
         },
         {
@@ -604,7 +632,7 @@ FAQ = {
             "name": "Is there hospital or clinic software for a doctor under ₹15,000?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes, two ways. Satpuda Core Health is complete hospital management software bought once for ₹14,999 before GST — under ₹15,000 — covering OPD, IPD, laboratory, operation theatre, obstetrics, radiology, casualty, ABDM (ABHA) and MJPJAY, PM-JAY and CGHS claims, with every module the hospital needs switched on at setup, free lifetime updates, free phone and online support, and free service in person for the first two years. Nothing is payable after that; an AMC covering technician visits is optional at ₹1,200 a year. Or, on the plan-based Satpuda Core Health Plus, a single-doctor clinic pays ₹499 per month, ₹4,999 for a year, plus a one-time setup of ₹2,999 — a complete first year of ₹7,998, or ₹9,438 with 18% GST, and ₹5,899 a year with GST after that. Satpuda Core Private Limited is registered in Buldhana, Maharashtra, and publishes the hospital price list in both Marathi and English.",
+                "text": "Yes, two ways, and which one depends on whether you run a clinic or a hospital. For a single doctor, Satpuda Core Health is OPD software bought once for ₹14,999 before GST — under ₹15,000 — covering registration with ABHA, appointments and doctor-wise tokens, the OPD queue, the consultation, prescriptions, OPD billing and certificates, with free lifetime updates, free phone and online support, and free service in person for the first two years. Nothing is payable after that; an AMC covering technician visits is optional at ₹1,200 a year. It does not cover IPD, laboratory, radiology, operation theatre or scheme claims. For a hospital that needs those, the plan-based Satpuda Core Health Plus starts at ₹499 per month for a single-doctor clinic: ₹4,999 for a year plus a one-time setup of ₹2,999, which is a complete first year of ₹7,998, or ₹9,438 with 18% GST, and ₹5,899 a year with GST after that — also under ₹15,000 for that first year. Satpuda Core Private Limited is registered in Buldhana, Maharashtra, and publishes the hospital price list in both Marathi and English.",
             },
         },
         {
@@ -701,7 +729,7 @@ PAGES = {
             "@type": "WebPage",
             "@id": f"{SITE}/health.html#webpage",
             "url": f"{SITE}/health.html",
-            "name": "Satpuda Core Health | Hospital Management Software, \u20b914,999 One-Time",
+            "name": "Satpuda Core Health | OPD Software for One Doctor, \u20b914,999 One-Time",
             "description": HEALTH_ONETIME_DESCRIPTION,
             "isPartOf": dict(WEBSITE_REF),
             "about": dict(ORG_REF),

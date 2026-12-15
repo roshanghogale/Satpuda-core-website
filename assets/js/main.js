@@ -396,8 +396,168 @@
         });
     }
 
+    /* Every WhatsApp button opens a short list of topics first, so the message
+       that arrives says what the person actually wants. The link's own href is
+       left intact and still works if this never runs. */
+    function initWhatsAppMenu() {
+        var PHONE = '919325485954';
+        var TOPICS = [
+            { id: 'health', label: 'Hospital software', hint: 'Satpuda Core Health',
+              msg: 'Hi, I want to enquire about Satpuda Core Health, your hospital software' },
+            { id: 'medical', label: 'Medical store software', hint: 'SatpudaCore Medical Management',
+              msg: 'Hi, I want to enquire about SatpudaCore Medical Management, your medical store software' },
+            { id: 'build', label: 'Website, app or custom software', hint: 'Built for your business',
+              msg: 'Hi, I want to enquire about getting a website, app or custom software built' },
+            { id: 'price', label: 'Prices and plans', hint: 'What it costs, before GST',
+              msg: 'Hi, I want to know the prices and plans' },
+            { id: 'support', label: 'Help with software I already use', hint: 'Support for an install you have',
+              msg: 'Hi, I need help with Satpuda Core software I already use' },
+            { id: 'other', label: 'Something else', hint: '',
+              msg: 'Hi, I want to enquire about Satpuda Core' }
+        ];
+        var SUGGEST = {
+            health: 'health', medical: 'medical', services: 'build',
+            products: 'price', download: 'support'
+        };
+
+        var triggers = [].slice.call(document.querySelectorAll('a[href*="wa.me/"]'))
+            .filter(function (a) { return !a.hasAttribute('data-wa-direct'); });
+        if (!triggers.length) return;
+
+        var slug = (location.pathname.replace(/\.html$/, '').replace(/\/$/, '').split('/').pop() || 'home');
+        var suggested = SUGGEST[slug] || '';
+        var menu = null, backdrop = null, openerEl = null;
+
+        function build() {
+            backdrop = document.createElement('div');
+            backdrop.className = 'wa-menu-backdrop';
+            backdrop.hidden = true;
+            backdrop.addEventListener('click', close);
+
+            menu = document.createElement('div');
+            menu.className = 'wa-menu';
+            menu.setAttribute('role', 'menu');
+            menu.setAttribute('aria-label', 'What do you want to ask about?');
+            menu.hidden = true;
+
+            var head = document.createElement('p');
+            head.className = 'wa-menu-head';
+            head.textContent = 'What is it about?';
+            menu.appendChild(head);
+
+            TOPICS.forEach(function (t) {
+                var item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'wa-menu-item' + (t.id === suggested ? ' is-suggested' : '');
+                item.setAttribute('role', 'menuitem');
+
+                var main = document.createElement('span');
+                main.className = 'wa-menu-label';
+                main.textContent = t.label;
+                item.appendChild(main);
+
+                if (t.id === suggested) {
+                    var tag = document.createElement('span');
+                    tag.className = 'wa-menu-tag';
+                    tag.textContent = 'this page';
+                    main.appendChild(tag);
+                }
+                if (t.hint) {
+                    var hint = document.createElement('span');
+                    hint.className = 'wa-menu-hint';
+                    hint.textContent = t.hint;
+                    item.appendChild(hint);
+                }
+                item.addEventListener('click', function () {
+                    var url = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t.msg);
+                    close();
+                    window.open(url, '_blank', 'noopener');
+                });
+                menu.appendChild(item);
+            });
+
+            document.body.appendChild(backdrop);
+            document.body.appendChild(menu);
+        }
+
+        function place(trigger) {
+            var r = trigger.getBoundingClientRect();
+            var vw = window.innerWidth, vh = window.innerHeight;
+            if (vw <= 520) {
+                menu.style.left = '12px';
+                menu.style.right = '12px';
+                menu.style.width = 'auto';
+                menu.style.top = 'auto';
+                menu.style.bottom = '12px';
+                return;
+            }
+            menu.style.right = 'auto';
+            menu.style.bottom = 'auto';
+            menu.style.width = '';
+            var w = menu.offsetWidth, h = menu.offsetHeight;
+            var left = Math.min(Math.max(12, r.right - w), vw - w - 12);
+            var top = (r.top > vh / 2) ? r.top - h - 10 : r.bottom + 10;
+            top = Math.min(Math.max(12, top), vh - h - 12);
+            menu.style.left = left + 'px';
+            menu.style.top = top + 'px';
+        }
+
+        function open(trigger) {
+            if (!menu) build();
+            openerEl = trigger;
+            backdrop.hidden = false;
+            menu.hidden = false;
+            trigger.setAttribute('aria-expanded', 'true');
+            place(trigger);
+            var first = menu.querySelector('.is-suggested') || menu.querySelector('.wa-menu-item');
+            if (first) first.focus();
+        }
+
+        function close() {
+            if (!menu || menu.hidden) return;
+            menu.hidden = true;
+            backdrop.hidden = true;
+            if (openerEl) {
+                openerEl.setAttribute('aria-expanded', 'false');
+                openerEl.focus();
+                openerEl = null;
+            }
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (!menu || menu.hidden) return;
+            if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+            if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+            e.preventDefault();
+            var items = [].slice.call(menu.querySelectorAll('.wa-menu-item'));
+            var i = items.indexOf(document.activeElement);
+            var next = e.key === 'ArrowDown' ? i + 1 : i - 1;
+            if (next < 0) next = items.length - 1;
+            if (next >= items.length) next = 0;
+            items[next].focus();
+        });
+
+        function reposition() {
+            if (menu && !menu.hidden && openerEl) place(openerEl);
+        }
+        window.addEventListener('resize', reposition);
+        window.addEventListener('scroll', reposition, true);
+
+        triggers.forEach(function (a) {
+            a.setAttribute('aria-haspopup', 'true');
+            a.setAttribute('aria-expanded', 'false');
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (menu && !menu.hidden && openerEl === a) { close(); return; }
+                if (menu && !menu.hidden) close();
+                open(a);
+            });
+        });
+    }
+
     initThemeToggle();
     initPagePrefetch();
     initDownloads();
     initEnquiryForm();
+    initWhatsAppMenu();
 })();

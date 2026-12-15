@@ -402,8 +402,10 @@
     function initWhatsAppMenu() {
         var PHONE = '919325485954';
         var TOPICS = [
-            { id: 'health', label: 'Hospital software', hint: 'Satpuda Core Health',
-              msg: 'Hi, I want to enquire about Satpuda Core Health, your hospital software' },
+            { id: 'health', label: 'Hospital software \u2014 one-time', hint: 'Satpuda Core Health, \u20b914,999 once',
+              msg: 'Hi, I want to enquire about Satpuda Core Health, your one-time hospital software' },
+            { id: 'healthplus', label: 'Hospital software \u2014 monthly plans', hint: 'Satpuda Core Health Plus, from \u20b9499 a month',
+              msg: 'Hi, I want to enquire about Satpuda Core Health Plus, your hospital software on monthly plans' },
             { id: 'medical', label: 'Medical store software', hint: 'SatpudaCore Medical Management',
               msg: 'Hi, I want to enquire about SatpudaCore Medical Management, your medical store software' },
             { id: 'build', label: 'Website, app or custom software', hint: 'Built for your business',
@@ -416,8 +418,8 @@
               msg: 'Hi, I want to enquire about Satpuda Core' }
         ];
         var SUGGEST = {
-            health: 'health', medical: 'medical', services: 'build',
-            products: 'price', download: 'support'
+            health: 'health', 'health-plus': 'healthplus', medical: 'medical',
+            services: 'build', products: 'price', download: 'support'
         };
 
         var triggers = [].slice.call(document.querySelectorAll('a[href*="wa.me/"]'))

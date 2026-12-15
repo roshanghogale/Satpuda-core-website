@@ -58,16 +58,16 @@ HEALTH_PLANS = [
      "file storage. \u20b97,999 per year. One-time setup \u20b94,999."),
     ("Hospital", "1999", "Up to 20 beds, with IPD wards, hospital stock, obstetrics, vaccination "
      "and insurance or scheme claims. 15 GB file storage. \u20b919,999 per year. One-time setup "
-     "\u20b99,999. Technician visits included."),
+     "\u20b99,999. Up to four technician visits a year included."),
     ("Hospital Plus", "3499", "20 to 50 beds, adding the operation theatre, radiology, casualty, "
      "newborn or NICU, day-care sessions and charity modules. 30 GB file storage. \u20b934,999 "
-     "per year. One-time setup \u20b919,999. Technician visits included."),
+     "per year. One-time setup \u20b919,999. Up to four technician visits a year included."),
     ("Hospital Plus X-ray", "3999", "Hospital Plus with X-ray and sonography and 100 GB of file "
      "storage for films. 50 beds. \u20b939,999 per year. One-time setup \u20b919,999. "
-     "Technician visits included."),
+     "Up to four technician visits a year included."),
     ("Multi-specialty", "5999", "50 to 150 beds with every module switched on, including online "
      "booking and the voice assistant. 60 GB file storage. \u20b959,999 per year. One-time setup "
-     "\u20b934,999. Technician visits included."),
+     "\u20b934,999. Up to four technician visits a year included."),
 ]
 
 HEALTH_MODULES = [
@@ -126,9 +126,9 @@ HOSPITAL_DESCRIPTION = (
     "month. A custom plan is Core \u20b9399 plus the modules you pick, with 10 beds and 5 GB "
     "included, minimum \u20b9499 per month. Extra beds cost \u20b9100 per month for every 10 "
     "beds and extra file storage \u20b9199 per month for every 10 GB. ABDM (ABHA) is free on "
-    "every plan. Visits by a technician are included on the Hospital plan and above; on the "
-    "Clinic, Clinic Plus and Day-care centre plans a visit is charged by the distance and the "
-    "work, told to you before the visit."
+    "every plan. Up to four visits by a technician a year are included on the Hospital "
+    "plan and above; further visits, and any visit on the Clinic, Clinic Plus and Day-care "
+    "centre plans, are charged by the distance and the work, told to you before the visit."
 )
 
 ORGANIZATION = {

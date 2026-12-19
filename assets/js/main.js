@@ -70,7 +70,9 @@
         if (url.origin !== window.location.origin) return false;
         if (url.pathname === window.location.pathname && !url.search && !url.hash) return false;
 
-        return /\.html$/i.test(url.pathname) || url.pathname === '/' || url.pathname.endsWith('/index.html');
+        // Clean URLs have no extension (/about); keep .html working for old links,
+        // and never prefetch real files such as the download .zip.
+        return !/\.[a-z0-9]+$/i.test(url.pathname) || /\.html$/i.test(url.pathname);
     }
 
     function prefetchPage(url) {

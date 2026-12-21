@@ -525,10 +525,10 @@
                 })
                 .then(function () {
                     setStatus(statusEl, 'success',
-                        '<strong>Got it \u2013 your details have reached us.</strong>' +
+                        '<strong>Booked \u2013 your details have reached us.</strong>' +
                         'We will call you on ' + payload.phone + ', usually within one working day. ' +
-                        'To start talking right now, send the same details on WhatsApp:' +
-                        '<a class="btn-whatsapp" href="' + wa + '" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Send on WhatsApp</a>');
+                        'Want to talk sooner? Open the chat and we pick it up from here:' +
+                        '<a class="btn-whatsapp" href="' + wa + '" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Connect on WhatsApp</a>');
                     form.reset();
                     attempted = false;
                     inputs.forEach(clearFieldError);
@@ -540,7 +540,7 @@
                     setStatus(statusEl, 'error',
                         '<strong>We could not send that automatically.</strong>' +
                         'Nothing you typed is lost. Send it on WhatsApp instead and it reaches us straight away:' +
-                        '<a class="btn-whatsapp" href="' + wa + '" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Send on WhatsApp</a>');
+                        '<a class="btn-whatsapp" href="' + wa + '" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Connect on WhatsApp</a>');
                 })
                 .then(function () {
                     if (submitBtn) {

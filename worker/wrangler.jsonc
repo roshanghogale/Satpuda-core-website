@@ -1,0 +1,18 @@
+{
+  // A small Worker that only answers /api/*. It is deliberately separate
+  // from the website Worker: that one serves the static pages and the
+  // clean URLs the whole site depends on, and reshaping its config to
+  // add an API would put those at risk for no good reason.
+  //
+  // The route below makes this Worker answer /api/* on satpudacore.in
+  // ahead of the website Worker, so the forms can post to a same-origin
+  // path with no CORS involved.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "satpudacore-enquiry",
+  "main": "src/enquiry.js",
+  "compatibility_date": "2026-12-21",
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "satpudacore.in/api/*", "zone_name": "satpudacore.in" }
+  ]
+}

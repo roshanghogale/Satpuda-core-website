@@ -1,12 +1,12 @@
 /**
- * Cloudflare Pages Function - enquiry delivery.
+ * Enquiry delivery Worker - answers POST /api/enquiry.
  *
  * Both website forms post here. The mail goes out through Resend from an
  * address on satpudacore.in, so it is signed by our own domain (SPF/DKIM)
  * instead of arriving from a shared third-party sender. That is what keeps
  * it out of the spam folder.
  *
- * Environment variables, set in the Cloudflare Pages dashboard:
+ * Environment variables, set on this Worker in the Cloudflare dashboard:
  *   RESEND_API_KEY  (required, secret)  - from resend.com
  *   ENQUIRY_TO      (optional)          - defaults to the company inbox
  *   ENQUIRY_FROM    (optional)          - must be on a domain verified in Resend
@@ -50,9 +50,7 @@ function json(status, body) {
     });
 }
 
-export async function onRequestPost(context) {
-    const { request, env } = context;
-
+async function handleEnquiry(request, env) {
     const origin = request.headers.get('Origin');
     if (origin && ALLOWED_ORIGINS.indexOf(origin) === -1) {
         return json(403, { ok: false, error: 'bad origin' });
@@ -138,3 +136,17 @@ export async function onRequestPost(context) {
 
     return json(200, { ok: true });
 }
+
+export default {
+    async fetch(request, env) {
+        const { pathname } = new URL(request.url);
+
+        if (pathname !== '/api/enquiry') {
+            return json(404, { ok: false, error: 'not found' });
+        }
+        if (request.method !== 'POST') {
+            return json(405, { ok: false, error: 'POST only' });
+        }
+        return handleEnquiry(request, env);
+    }
+};

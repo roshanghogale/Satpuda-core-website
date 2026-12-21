@@ -166,20 +166,22 @@
     }
 
     /* ---------------------------------------------------------------
-       ENQUIRY FORM
-       Delivery runs through FormSubmit.co, which needs no account:
-       the first real submission emails ENQUIRY_EMAIL an activation
-       link. Click it once and every later enquiry is delivered.
-       To move to another provider (Web3Forms, Formspree, a Pages
-       Function), change ENQUIRY_ENDPOINT only - nothing else here
-       depends on the provider.
+       ENQUIRY FORMS
+       Both forms post to our own Cloudflare Pages Function at
+       /api/enquiry, which sends the mail through Resend from an
+       address on satpudacore.in. Because the mail is then signed by
+       our own domain, Gmail stops treating it as spam.
+
+       This replaced FormSubmit, which went down on 21 December 2026:
+       it answered one submission with a 500 and then stopped
+       answering at all. It also sent from a shared address with no
+       connection to this domain, so leads landed in spam.
+
+       If the Function is not configured yet it answers 503 and both
+       forms fall back to WhatsApp, so no lead is lost.
     --------------------------------------------------------------- */
     var ENQUIRY_EMAIL = 'satpudacoreprivatelimited@gmail.com';
-    /* FormSubmit can issue a random alias so the address never appears in the
-       page source. Paste it here to switch both forms over; leave it empty to
-       post to the address itself. */
-    var ENQUIRY_ALIAS = '';
-    var ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/' + (ENQUIRY_ALIAS || ENQUIRY_EMAIL);
+    var ENQUIRY_ENDPOINT = '/api/enquiry';
     var WA_NUMBER = '919325485954';
 
     function fieldOf(input) {

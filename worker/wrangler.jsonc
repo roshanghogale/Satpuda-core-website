@@ -7,6 +7,12 @@
   // The route below makes this Worker answer /api/* on satpudacore.in
   // ahead of the website Worker, so the forms can post to a same-origin
   // path with no CORS involved.
+  // RESEND_API_KEY must be added as a SECRET, never as a plain-text
+  // variable. `wrangler deploy` replaces the Worker's plain variables with
+  // whatever this file declares, so a plain-text key added in the dashboard
+  // is wiped by the next deploy and the forms silently fall back to
+  // WhatsApp. Secrets are stored separately and survive every deploy.
+  // That is exactly how it broke the first time.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "satpudacore-enquiry",
   "main": "src/enquiry.js",

@@ -248,6 +248,16 @@
             return '';
         }
 
+        if (name === 'location') {
+            if (!value) return 'Please enter your village, town or area.';
+            return '';
+        }
+
+        if (name === 'district') {
+            if (!value) return 'Please enter your district.';
+            return '';
+        }
+
         if (name === 'business') {
             if (!value) return 'Please enter the name of your clinic, hospital or shop.';
             return '';
@@ -453,7 +463,8 @@
                 '',
                 'Name: ' + data.name,
                 'Mobile: ' + data.phone,
-                'City / District: ' + data.city,
+                'Location: ' + data.location,
+                'District: ' + data.district,
                 'Clinic / hospital / shop: ' + data.business,
                 'Software: ' + data.software
             ].join('\n');
@@ -490,7 +501,8 @@
             payload.phone = normalisePhone(payload.phone);
             var wa = waLinkFor(payload);
 
-            payload._subject = 'Enquiry: ' + payload.software + ' \u2013 ' + payload.name + ' (' + payload.city + ')';
+            payload._subject = 'Enquiry: ' + payload.software + ' \u2013 ' + payload.name +
+                ' (' + payload.location + ', ' + payload.district + ')';
             payload._template = 'table';
             payload._captcha = 'false';
 

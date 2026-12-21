@@ -953,6 +953,12 @@ section.pt-0 { padding-top: 0; }
 .form-status.is-visible { display: block; }
 .form-status strong { display: block; }
 .form-status a { color: inherit; text-decoration: underline; }
+.form-status .btn-whatsapp {
+    display: flex;
+    width: fit-content;
+    margin-top: .85rem;
+    text-decoration: none;
+}
 .form-status.is-success { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--border); }
 .form-status.is-error { background: var(--warn-soft); color: var(--stop); border: 1px solid var(--border); }
 [data-theme="light"] .form-status.is-success { background: var(--ok-soft); color: var(--ok); }
@@ -1265,8 +1271,10 @@ section.pt-0 { padding-top: 0; }
 
 @media (max-width: 767.98px) {
     section { padding: 2.5rem 0; }
-    .hero { padding: 3rem 0 2.5rem; }
-    .page-header { padding: 2.25rem 0 1.5rem; }
+    /* The navbar is fixed and ~59px tall on a phone, so the first thing on
+       the page has to start below it or it is clipped. */
+    .hero { padding: 4.75rem 0 2.5rem; }
+    .page-header { padding: 4.75rem 0 1.5rem; }
     .pricing-card, .feature-card, .service-block, .legal-doc, .form-panel { padding: 1.2rem; }
     .cta { padding: 1.5rem; }
     .download-item { padding: 1rem; }

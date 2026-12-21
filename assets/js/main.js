@@ -175,7 +175,12 @@
        depends on the provider.
     --------------------------------------------------------------- */
     var ENQUIRY_EMAIL = 'satpudacoreprivatelimited@gmail.com';
-    var ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/' + ENQUIRY_EMAIL;
+    /* FormSubmit can issue a random alias so the address never appears in the
+       page source. Paste it here to switch both forms over; leave it empty to
+       post to the address itself. */
+    var ENQUIRY_ALIAS = '';
+    var ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/' + (ENQUIRY_ALIAS || ENQUIRY_EMAIL);
+    var WA_NUMBER = '919325485954';
 
     function fieldOf(input) {
         return input.closest('.field');
@@ -240,6 +245,16 @@
 
         if (name === 'service') {
             if (!value) return 'Please choose the service you need.';
+            return '';
+        }
+
+        if (name === 'business') {
+            if (!value) return 'Please enter the name of your clinic, hospital or shop.';
+            return '';
+        }
+
+        if (name === 'software') {
+            if (!value) return 'Please choose which software you are asking about.';
             return '';
         }
 
@@ -401,6 +416,127 @@
     /* Every WhatsApp button opens a short list of topics first, so the message
        that arrives says what the person actually wants. The link's own href is
        left intact and still works if this never runs. */
+    /* ---------------------------------------------------------------
+       LEAD FORM (/enquiry)
+       The short form behind the link shared in Instagram DMs. It posts
+       to the same provider as the contact form, then offers the same
+       details as a pre-filled WhatsApp message so the conversation can
+       start at once. If the post fails, WhatsApp becomes the main way
+       out, so a lead is never lost to a network error.
+    --------------------------------------------------------------- */
+    function initLeadForm() {
+        var form = document.getElementById('lead-form');
+        if (!form) return;
+
+        var statusEl = document.getElementById('lead-status');
+        var submitBtn = form.querySelector('[type="submit"]');
+        var submitLabel = submitBtn ? submitBtn.innerHTML : '';
+        var attempted = false;
+
+        var inputs = [].slice.call(form.querySelectorAll('input, select')).filter(function (el) {
+            return el.name && el.name.charAt(0) !== '_';
+        });
+
+        inputs.forEach(function (input) {
+            var check = function () {
+                var error = validateField(input);
+                if (error) showFieldError(input, error); else clearFieldError(input);
+            };
+            input.addEventListener('input', function () { if (attempted) check(); });
+            input.addEventListener('change', function () { if (attempted) check(); });
+            input.addEventListener('blur', check);
+        });
+
+        function waLinkFor(data) {
+            var text = [
+                'Hi Satpuda Core, I filled in the enquiry form on your website.',
+                '',
+                'Name: ' + data.name,
+                'Mobile: ' + data.phone,
+                'City / District: ' + data.city,
+                'Clinic / hospital / shop: ' + data.business,
+                'Software: ' + data.software
+            ].join('\n');
+            return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+        }
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            attempted = true;
+
+            var firstBad = null;
+            inputs.forEach(function (input) {
+                var error = validateField(input);
+                if (error) {
+                    showFieldError(input, error);
+                    if (!firstBad) firstBad = input;
+                } else {
+                    clearFieldError(input);
+                }
+            });
+
+            if (firstBad) {
+                setStatus(statusEl, 'error', '<strong>Please check the highlighted fields</strong>Nothing you typed is lost \u2013 fix the marked fields and send again.');
+                firstBad.focus();
+                return;
+            }
+
+            var payload = {};
+            inputs.forEach(function (input) { payload[input.name] = (input.value || '').trim(); });
+
+            var honey = form.querySelector('[name="_honey"]');
+            if (honey && honey.value) return; // bot
+
+            payload.phone = normalisePhone(payload.phone);
+            var wa = waLinkFor(payload);
+
+            payload._subject = 'Enquiry: ' + payload.software + ' \u2013 ' + payload.name + ' (' + payload.city + ')';
+            payload._template = 'table';
+            payload._captcha = 'false';
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="bi bi-arrow-repeat"></i> Sending\u2026';
+            }
+            setStatus(statusEl, 'success', 'Sending your details\u2026');
+
+            fetch(ENQUIRY_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify(payload)
+            })
+                .then(function (res) {
+                    if (!res.ok) throw new Error('submit failed');
+                    return res.json().catch(function () { return {}; });
+                })
+                .then(function () {
+                    setStatus(statusEl, 'success',
+                        '<strong>Got it \u2013 your details have reached us.</strong>' +
+                        'We will call you on ' + payload.phone + ', usually within one working day. ' +
+                        'To start talking right now, send the same details on WhatsApp:' +
+                        '<a class="btn-whatsapp" href="' + wa + '" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Send on WhatsApp</a>');
+                    form.reset();
+                    attempted = false;
+                    inputs.forEach(clearFieldError);
+                    if (statusEl && statusEl.scrollIntoView) {
+                        statusEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                    }
+                })
+                .catch(function () {
+                    setStatus(statusEl, 'error',
+                        '<strong>We could not send that automatically.</strong>' +
+                        'Nothing you typed is lost. Send it on WhatsApp instead and it reaches us straight away:' +
+                        '<a class="btn-whatsapp" href="' + wa + '" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Send on WhatsApp</a>');
+                })
+                .then(function () {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = submitLabel;
+                    }
+                });
+        });
+    }
+
     function initWhatsAppMenu() {
         var PHONE = '919325485954';
         var TOPICS = [
@@ -563,5 +699,6 @@
     initPagePrefetch();
     initDownloads();
     initEnquiryForm();
+    initLeadForm();
     initWhatsAppMenu();
 })();

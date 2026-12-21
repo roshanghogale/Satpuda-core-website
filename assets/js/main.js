@@ -459,6 +459,66 @@
             input.addEventListener('blur', check);
         });
 
+        var donePanel = document.getElementById('lead-done');
+
+        /* The receipt is built with innerHTML from what the person typed, so a
+           shop called "A < B" must not be able to rewrite the markup. */
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        /* Everything the person typed, in the order the email shows it, so the
+           receipt on screen and the message we receive say the same thing. */
+        function receiptRows(data) {
+            return [
+                ['Name', data.name],
+                ['WhatsApp', data.phone],
+                ['Location', data.location],
+                ['District', data.district],
+                ['Clinic / hospital / shop', data.business],
+                ['Software', data.software]
+            ].filter(function (r) { return r[1]; })
+                .map(function (r) {
+                    return '<dt>' + escapeHtml(r[0]) + '</dt><dd>' + escapeHtml(r[1]) + '</dd>';
+                }).join('');
+        }
+
+        /* The form has done its job, so it goes; what replaces it is a record
+           of what was sent and the one thing left to press. */
+        function showBooked(data, wa) {
+            if (!donePanel) return false;
+            donePanel.innerHTML =
+                '<div class="lead-done-head">' +
+                '<i class="bi bi-check2-circle" aria-hidden="true"></i>' +
+                '<div><strong>Booked \u2013 we have your details.</strong>' +
+                '<span>We will call you on ' + escapeHtml(data.phone) +
+                ', usually within one working day.</span></div></div>' +
+                '<div class="lead-bubble"><p class="lead-bubble-title">What you sent us</p>' +
+                '<dl>' + receiptRows(data) + '</dl></div>' +
+                '<a class="btn-whatsapp" href="' + wa + '" target="_blank" rel="noopener">' +
+                '<i class="bi bi-whatsapp"></i> Connect on WhatsApp</a>' +
+                '<p class="lead-again">Need to send another one? ' +
+                '<button type="button">Book a second demo</button></p>';
+
+            var again = donePanel.querySelector('.lead-again button');
+            if (again) {
+                again.addEventListener('click', function () {
+                    donePanel.hidden = true;
+                    donePanel.innerHTML = '';
+                    form.hidden = false;
+                    setStatus(statusEl, '', '');
+                    form.scrollIntoView({ block: 'start', behavior: 'smooth' });
+                });
+            }
+
+            form.hidden = true;
+            donePanel.hidden = false;
+            donePanel.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            return true;
+        }
+
         function waLinkFor(data) {
             var text = [
                 'Hi Satpuda Core, I filled in the enquiry form on your website.',
@@ -524,16 +584,17 @@
                     return res.json().catch(function () { return {}; });
                 })
                 .then(function () {
-                    setStatus(statusEl, 'success',
-                        '<strong>Booked \u2013 your details have reached us.</strong>' +
-                        'We will call you on ' + payload.phone + ', usually within one working day. ' +
-                        'Want to talk sooner? Open the chat and we pick it up from here:' +
-                        '<a class="btn-whatsapp" href="' + wa + '" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Connect on WhatsApp</a>');
-                    form.reset();
                     attempted = false;
                     inputs.forEach(clearFieldError);
-                    if (statusEl && statusEl.scrollIntoView) {
-                        statusEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                    setStatus(statusEl, '', '');
+                    form.reset();
+                    if (!showBooked(payload, wa)) {
+                        /* No panel on the page (the contact form has none), so
+                           fall back to saying it in place. */
+                        setStatus(statusEl, 'success',
+                            '<strong>Booked \u2013 we have your details.</strong>' +
+                            'We will call you on ' + payload.phone + ', usually within one working day.' +
+                            '<a class="btn-whatsapp" href="' + wa + '" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Connect on WhatsApp</a>');
                     }
                 })
                 .catch(function () {
